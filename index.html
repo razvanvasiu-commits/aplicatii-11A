@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME ZONE – Fișă SAGA C</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --muted:#5b6475; --line:#dde3ee;
+  --brand:#1e3a8a; --brand2:#3b5bdb; --accent:#7c3aed; --ok:#047857; --okbg:#d1fae5;
+  --bad:#b91c1c; --badbg:#fee2e2; --warn:#92400e; --warnbg:#fef3c7; --info:#1d4ed8; --infobg:#dbeafe;
+  --kbd:#eef2ff; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--brand2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.55rem}
+h3{font-size:1.18rem;margin-top:1.3em}
+h4{font-size:1.02rem;margin-top:1em}
+p{margin:.45em 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* header */
+.top{background:linear-gradient(120deg,#0f1e5a,#1e3a8a 55%,#5b21b6);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:1.15rem;white-space:nowrap}
+.logo span{color:#a5f3fc}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.92rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:#1d6fb8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex:none}
+.lvl{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:.82rem;white-space:nowrap}
+.bar{height:6px;background:rgba(255,255,255,.18)}
+.bar i{display:block;height:100%;background:#34d399;width:0;transition:width .4s}
+/* nav */
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nav button.done::after{content:" ✔";color:#10b981;font-weight:700}
+.nav button.on.done::after{color:#a7f3d0}
+.nav .day{font-size:.75rem;color:var(--muted);align-self:center;margin:0 2px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.mhead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.mnum{background:var(--accent);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:1.05rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:.78rem;border-radius:999px;padding:2px 9px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.tag.t{background:#ecfeff;color:#155e75;border-color:#a5f3fc}
+.goal{background:#f8fafc;border-left:4px solid var(--brand2);padding:10px 14px;border-radius:8px;margin:12px 0}
+/* steps */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+ol.steps>li.chk{padding-right:44px}
+ol.steps>li input.tick{position:absolute;right:12px;top:12px;width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+ol.steps>li.ticked{background:#f0fdf4;border-color:#bbf7d0}
+ul.sub{margin:6px 0 2px;padding-left:20px}
+.path{display:inline-block;background:#1e293b;color:#f8fafc;border-radius:6px;padding:1px 8px;font-size:.9rem;font-weight:600;white-space:nowrap}
+.btn-s{display:inline-block;background:#e5e7eb;border:1px solid #9ca3af;border-radius:5px;padding:0 7px;font-size:.88rem;font-weight:700;color:#111;white-space:nowrap}
+kbd{background:var(--kbd);border:1px solid #c7d2fe;border-bottom-width:3px;border-radius:6px;padding:0 6px;font:600 .86rem/1.6 Consolas,monospace;color:#1e1b4b;white-space:nowrap}
+.val{background:#fef9c3;border:1px dashed #ca8a04;border-radius:5px;padding:0 6px;font-weight:700;font-family:Consolas,monospace;white-space:nowrap}
+.note{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.note.info{background:var(--infobg);color:#1e3a8a}
+.note.warn{background:var(--warnbg);color:var(--warn)}
+.note.ok{background:var(--okbg);color:#065f46}
+.note.bad{background:var(--badbg);color:var(--bad)}
+.note b{font-weight:700}
+details.help{border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0}
+details.help summary{cursor:pointer;padding:10px 14px;font-weight:600}
+details.help>div{padding:0 16px 12px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+td.n{text-align:right;font-family:Consolas,monospace;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+/* inputs */
+input[type=text],input[type=number],select,textarea{font:inherit;border:1px solid #c3cad8;border-radius:8px;padding:6px 9px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:70px}
+input[type=text].w{width:100%}
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.okf{border-color:#10b981!important;background:#ecfdf5!important}
+.badf{border-color:#ef4444!important;background:#fef2f2!important}
+.fb{font-size:.88rem;margin-left:6px;font-weight:600}
+.fb.y{color:var(--ok)} .fb.n{color:var(--bad)}
+.mcq{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+.mcq .q{font-weight:600;margin-bottom:6px}
+.mcq label{display:block;padding:4px 6px;border-radius:6px;cursor:pointer}
+.mcq label:hover{background:#f1f5f9}
+.mcq .src{font-size:.85rem;margin-top:4px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.green{background:#059669}
+.btn.big{font-size:1.05rem;padding:13px 22px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* shots */
+.shot{border:2px dashed #94a3b8;border-radius:12px;padding:14px;margin:12px 0;background:#f8fafc;cursor:pointer;transition:.15s}
+.shot.active{border-color:var(--brand2);background:#eef2ff;box-shadow:0 0 0 4px rgba(59,91,219,.15)}
+.shot .lab{font-weight:700}
+.shot .hint{font-size:.88rem;color:var(--muted)}
+.shot .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.shot .th{position:relative;width:150px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;font-size:.75rem}
+.shot .th img{width:100%;height:90px;object-fit:cover;border-radius:5px;display:block}
+.shot .th .x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#ef4444;color:#fff;font-weight:700;cursor:pointer}
+.shot .st{font-size:.85rem;font-weight:600;margin-top:6px}
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
+.doc{background:#fffef8;border:1px solid #d6d3c4;border-radius:6px;padding:14px 16px;font-family:Georgia,"Times New Roman",serif;font-size:.86rem;box-shadow:0 2px 6px rgba(0,0,0,.06);position:relative}
+.doc h5{font-size:1rem;margin:2px 0 6px;text-align:center;letter-spacing:.5px}
+.doc .dno{position:absolute;top:8px;left:10px;background:#1e3a8a;color:#fff;font-family:system-ui;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.doc .parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;font-size:.8rem}
+.doc table{font-size:.74rem;margin:6px 0}
+.doc{overflow-x:auto}
+.doc td.n{font-size:.72rem}
+.doc th,.doc td{border-color:#cfcab4;padding:3px 5px}
+.doc th{background:#f3f0e2}
+.doc .tot{text-align:right;font-weight:700}
+.doc.bad-doc{outline:3px solid #ef4444}
+.doc .stamp{position:absolute;right:12px;bottom:10px;border:2px solid #b91c1c;color:#b91c1c;border-radius:6px;padding:0 6px;transform:rotate(-8deg);font-family:system-ui;font-weight:800;font-size:.75rem;opacity:.85}
+/* login */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.st-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.st-card:hover{border-color:var(--brand2);background:#f5f7ff}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:22px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;z-index:80;display:none;max-width:90vw}
+.hidden{display:none!important}
+.small{font-size:.86rem;color:var(--muted)}
+.big-ok{font-size:1.2rem;font-weight:700;color:var(--ok)}
+.firm{display:grid;grid-template-columns:230px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.firm div{padding:6px 10px;border-bottom:1px solid var(--line)}
+.firm div:nth-child(odd){background:#f8fafc;font-weight:600}
+@media (max-width:700px){.docs{grid-template-columns:1fr}.firm{grid-template-columns:1fr}.who .nm{display:none}.doc .parts{grid-template-columns:1fr}}
+@media print{.top,.nav,.shot,.btn{display:none!important}.mission{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">🎮 GAME <span>ZONE</span> · SAGA C</div>
+    <div class="who hidden" id="who">
+      <span class="lvl" id="lvl">Nivel: Stagiar</span>
+      <span class="avatar" id="whoAv">?</span>
+      <span class="nm"><b id="whoName"></b><br><span id="whoFirm" style="opacity:.85"></span></span>
+      <button class="btn sec" style="padding:5px 10px;font-size:.8rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" onclick="schimbaElev()">Schimbă</button>
+    </div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<main class="wrap">
+
+<!-- ====================== ALEGEREA ELEVULUI ====================== -->
+<section id="login">
+  <div class="card">
+    <h2>Bine ai venit! 👋</h2>
+    <p>Aceasta este <b>fișa ta de lucru în SAGA C</b> pentru modulul <i>M VI – Stagiu de pregătire practică privind utilizarea softurilor contabile</i>. Vei deschide propria firmă, <b>GAME ZONE</b>, un magazin de accesorii de gaming, și îi vei ține contabilitatea pe <b>decembrie 2026</b>.</p>
+    <p><b>Pasul 1:</b> găsește-ți numele în listă și dă click pe el.</p>
+    <div class="field"><input type="text" id="cauta" class="w" placeholder="🔎 Scrie primele litere din numele tău…" oninput="filtreaza()"></div>
+    <div id="loginMsg" class="note info">Se încarcă lista elevilor…</div>
+    <div class="grid" id="grilaElevi"></div>
+  </div>
+</section>
+
+<!-- ====================== APLICAȚIA ====================== -->
+<section id="app" class="hidden">
+
+  <nav class="nav" id="nav"></nav>
+
+  <!-- ====================== START ====================== -->
+  <div class="mission" data-m="start">
+    <div class="card">
+      <h2>Cum lucrezi cu fișa (citește o dată, cu atenție)</h2>
+      <ol class="steps">
+        <li><b>Așază ferestrele una lângă alta.</b> Deschide SAGA C, apoi apasă <kbd>⊞ Win</kbd> + <kbd>←</kbd>, ca SAGA să ocupe jumătatea stângă a ecranului. Click pe fereastra cu această fișă și apasă <kbd>⊞ Win</kbd> + <kbd>→</kbd>, ca fișa să ocupe jumătatea dreaptă. Așa vezi în același timp și instrucțiunile, și programul.</li>
+        <li><b>Lucrează în ordinea misiunilor</b>, de sus în jos. Ai 9 misiuni pe 3 zile. Le găsești în bara de butoane de sus (Ziua 1, Ziua 2, Ziua 3).</li>
+        <li><b>Bifează pașii.</b> În dreapta fiecărui pas din tutorial ai o căsuță. Bifeaz-o după ce ai făcut pasul, ca să știi unde ai rămas.</li>
+        <li><b>Fă capturile de ecran cerute</b> și încarcă-le în chenarele punctate (vezi mai jos cum). Ele sunt dovada că ai lucrat în SAGA.</li>
+        <li><b>La sfârșitul fiecărei misiuni</b> apasă butonul verde <span class="btn-s">✔ Am terminat misiunea</span>. Fișa verifică dacă ai completat tot și îi trimite profesorului progresul tău.</li>
+        <li><b>La final</b>, în pagina <b>„Trimit lucrarea”</b>, apasă <span class="btn-s">📤 Trimite lucrarea profesorului</span>.</li>
+      </ol>
+      <div class="note warn"><b>Important:</b> răspunsurile tale rămân salvate în acest browser, pe acest calculator. Dacă a doua zi stai la alt calculator, alege-ți din nou numele: capturile încărcate rămân la profesor, dar răspunsurile scrise vor trebui completate din nou. Stai la <b>același calculator</b> toate cele 3 zile.</div>
+    </div>
+
+    <div class="card" id="cumCaptura">
+      <h2>📸 Cum fac o captură de ecran și cum o încarc</h2>
+      <h4>Metoda 1 (cea mai rapidă): <kbd>⊞ Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></h4>
+      <ol class="steps">
+        <li>Lasă pe ecran fereastra din SAGA pe care vrei s-o fotografiezi (de exemplu lista facturilor).</li>
+        <li>Ține apăsate în același timp tastele <kbd>⊞ Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. Ecranul se face gri și sus apare o mică bară cu instrumente.</li>
+        <li>Ține apăsat butonul stâng al mouse-ului și trage un dreptunghi peste fereastra SAGA. Când dai drumul la mouse, captura e copiată în memorie (în colțul din dreapta-jos poate apărea o notificare).</li>
+        <li>Vino în această fișă și dă <b>un click</b> pe chenarul punctat al sarcinii (chenarul devine <b style="color:#3b5bdb">albastru</b> – înseamnă că e „activ”).</li>
+        <li>Apasă <kbd>Ctrl</kbd> + <kbd>V</kbd>. Captura apare ca o miniatură, iar sub ea scrie <b style="color:#047857">„✔ încărcată”</b>. Gata!</li>
+      </ol>
+      <h4>Metoda 2: dintr-un fișier salvat</h4>
+      <ol class="steps">
+        <li>Dacă ai salvat captura ca fișier (de exemplu cu aplicația <b>Instrument de decupare / Snipping Tool</b>), dă click pe butonul <span class="btn-s">Alege fișier</span> din chenar.</li>
+        <li>În fereastra care se deschide, mergi în <b>Imagini → Capturi de ecran</b> (Pictures → Screenshots), dă click pe imagine și apoi pe <span class="btn-s">Deschidere</span>.</li>
+      </ol>
+      <h4>Metoda 3: tot ecranul</h4>
+      <p>Apasă tasta <kbd>PrtScn</kbd> (Print Screen, sus-dreapta pe tastatură), apoi click pe chenar și <kbd>Ctrl</kbd> + <kbd>V</kbd>.</p>
+      <div class="note info">Dacă ai încărcat o captură greșită, apasă pe <b style="color:#ef4444">×</b>-ul roșu de pe miniatură și încarc-o din nou pe cea bună.</div>
+      <div class="shot" data-key="test" data-label="Captură de probă (oricare)" data-m="start" data-min="0">
+        <div class="lab">Încearcă aici: o captură de probă (opțională)</div>
+        <div class="hint">Click pe acest chenar → <kbd>Ctrl</kbd>+<kbd>V</kbd> sau „Alege fișier”.</div>
+      </div>
+    </div>
+    <div class="row"><button class="btn big" onclick="arata('m1')">Încep cu Misiunea 1 →</button></div>
+  </div>
+
+  <!-- ====================== M1 ====================== -->
+  <div class="mission" data-m="m1" data-title="Misiunea 1 – Ce soft aleg?">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M1</span><div><h2>Ce soft aleg? Softurile contabile</h2>
+        <div class="tags"><span class="tag">Ziua 1</span><span class="tag t">13.1.1 · 13.2.1 · 13.3.1</span><span class="tag">⏱ 60 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> citești pe site-urile date mai jos informații despre 3 programe de contabilitate (SAGA C, WinMENTOR, SmartBill Conta) și răspunzi la întrebări. Fiecare întrebare are lângă ea <b>linkul exact</b> unde găsești răspunsul.</div>
+      <details class="help"><summary>🧭 Cum deschid un link fără să pierd fișa?</summary><div>
+        <p>Ține apăsată tasta <kbd>Ctrl</kbd> și dă click pe link. Pagina se deschide într-o filă nouă (sus, lângă fila fișei). După ce ai găsit răspunsul, dă click pe fila fișei ca să te întorci.</p>
+        <p>Ca să cauți un cuvânt într-o pagină: apasă <kbd>Ctrl</kbd> + <kbd>F</kbd>, scrie cuvântul (de exemplu <i>Windows</i>) și apasă <kbd>Enter</kbd>. Cuvântul se colorează în pagină.</p>
+        <p>Pagina WinMENTOR este în engleză. Dacă vrei, click dreapta oriunde pe pagină → <b>Traducere în română</b> (Translate to Romanian).</p>
+      </div></details>
+
+      <h3>A. SAGA C – programul cu care lucrăm</h3>
+      <div class="field"><label>1. Deschide pagina <a href="https://manual.sagasoft.ro/sagac/topic-16-nomenclatoare.html" target="_blank" rel="noopener">Manual SAGA C – Nomenclatoare</a>. În stânga (sau în textul paginii) vezi lista nomenclatoarelor. Scrie <u>cel puțin 5</u> nomenclatoare din listă, separate prin virgulă.</label>
+        <input type="text" class="w" data-q="m1_nomenclatoare" data-label="5 nomenclatoare din SAGA C" data-m="m1" data-req="1"></div>
+
+      <div class="mcq" data-q="m1_q_gestiuni" data-label="Ce trebuie definit înainte de facturile de intrare" data-m="m1" data-ok="b">
+        <div class="q">2. Pe pagina <a href="https://manual.sagasoft.ro/sagac/topic-29-intrari---lei.html" target="_blank" rel="noopener">Manual SAGA C – Intrări – lei</a>: ce trebuie definit (configurat) <u>înainte</u> de a introduce facturile de la furnizori, ca stocurile să fie urmărite corect?</div>
+        <label><input type="radio" name="m1_q_gestiuni" value="a"> a) salariații</label>
+        <label><input type="radio" name="m1_q_gestiuni" value="b"> b) gestiunile</label>
+        <label><input type="radio" name="m1_q_gestiuni" value="c"> c) balanța de verificare</label>
+        <label><input type="radio" name="m1_q_gestiuni" value="d"> d) declarația 300</label>
+      </div>
+
+      <div class="mcq" data-q="m1_q_nevalidat" data-label="Ce se întâmplă cu un document nevalidat" data-m="m1" data-ok="c">
+        <div class="q">3. Pe aceeași pagină (<a href="https://manual.sagasoft.ro/sagac/topic-29-intrari---lei.html" target="_blank" rel="noopener">Intrări – lei</a>), caută cuvântul <i>validate</i> cu <kbd>Ctrl</kbd>+<kbd>F</kbd>. Ce se întâmplă cu un document care <u>nu</u> este validat?</div>
+        <label><input type="radio" name="m1_q_nevalidat" value="a"> a) se trimite automat la ANAF</label>
+        <label><input type="radio" name="m1_q_nevalidat" value="b"> b) se șterge după o lună</label>
+        <label><input type="radio" name="m1_q_nevalidat" value="c"> c) nu generează înregistrări contabile și nu apare în rapoarte</label>
+        <label><input type="radio" name="m1_q_nevalidat" value="d"> d) se tipărește de două ori</label>
+      </div>
+
+      <div class="mcq" data-q="m1_q_trezorerie" data-label="Cele 3 ecrane de trezorerie" data-m="m1" data-ok="a">
+        <div class="q">4. Deschide <a href="https://manual.sagasoft.ro/sagac/topic-45-casa-banca-deconturi.html" target="_blank" rel="noopener">Manual SAGA C – Casa-Banca-Deconturi</a>. În ce ecrane se înregistrează operațiunile cu bani (trezoreria)?</div>
+        <label><input type="radio" name="m1_q_trezorerie" value="a"> a) registrul de casă, jurnalul de bancă și deconturi</label>
+        <label><input type="radio" name="m1_q_trezorerie" value="b"> b) intrări, ieșiri și transferuri</label>
+        <label><input type="radio" name="m1_q_trezorerie" value="c"> c) balanța, fișa contului și registrul jurnal</label>
+        <label><input type="radio" name="m1_q_trezorerie" value="d"> d) salariați, state de salarii și REGES</label>
+      </div>
+
+      <div class="mcq" data-q="m1_q_butoane" data-label="Butoanele Plată / Încasare" data-m="m1" data-ok="d">
+        <div class="q">5. Pe aceeași pagină (<a href="https://manual.sagasoft.ro/sagac/topic-45-casa-banca-deconturi.html" target="_blank" rel="noopener">Casa-Banca-Deconturi</a>): cu ce butoane poți plăti sau încasa o factură direct din ecranele <i>Intrări</i> și <i>Ieșiri</i>?</div>
+        <label><input type="radio" name="m1_q_butoane" value="a"> a) „Salvez” și „Ies”</label>
+        <label><input type="radio" name="m1_q_butoane" value="b"> b) „Tipăresc” și „Export”</label>
+        <label><input type="radio" name="m1_q_butoane" value="c"> c) „Adaug” și „Șterg”</label>
+        <label><input type="radio" name="m1_q_butoane" value="d"> d) „Plată” și „Încasare”</label>
+      </div>
+
+      <div class="mcq" data-q="m1_q_balanta" data-label="Tipurile de balanță" data-m="m1" data-ok="b">
+        <div class="q">6. Deschide <a href="https://manual.sagasoft.ro/sagac/topic-52-balante.html" target="_blank" rel="noopener">Manual SAGA C – Balanțe</a>. Ce două tipuri de balanță poți lista în SAGA?</div>
+        <label><input type="radio" name="m1_q_balanta" value="a"> a) lunară și anuală</label>
+        <label><input type="radio" name="m1_q_balanta" value="b"> b) sintetică și analitică</label>
+        <label><input type="radio" name="m1_q_balanta" value="c"> c) în lei și în euro</label>
+        <label><input type="radio" name="m1_q_balanta" value="d"> d) de stocuri și de salarii</label>
+      </div>
+
+      <h3>B. WinMENTOR</h3>
+      <div class="mcq" data-q="m1_q_wm_os" data-label="WinMENTOR – sistem de operare" data-m="m1" data-ok="c">
+        <div class="q">7. Deschide <a href="https://portal.winmentor.ro/winmentor/en/products/" target="_blank" rel="noopener">WinMENTOR – Products</a> și caută cuvântul <i>Windows</i> (<kbd>Ctrl</kbd>+<kbd>F</kbd>). Pe ce fel de calculatoare se folosește WinMENTOR?</div>
+        <label><input type="radio" name="m1_q_wm_os" value="a"> a) doar pe telefoane mobile</label>
+        <label><input type="radio" name="m1_q_wm_os" value="b"> b) doar pe Mac (Apple)</label>
+        <label><input type="radio" name="m1_q_wm_os" value="c"> c) pe calculatoare cu Windows, în rețea locală sau la distanță</label>
+        <label><input type="radio" name="m1_q_wm_os" value="d"> d) doar din browser, fără instalare</label>
+      </div>
+      <div class="field"><label>8. Pe aceeași pagină sunt prezentate modulele WinMENTOR (scrise cu MAJUSCULE, de exemplu <i>RESTAURANTS</i>). Scrie <u>3 module</u> și ce face fiecare (în română).</label>
+        <textarea data-q="m1_wm_module" data-label="WinMENTOR – 3 module" data-m="m1" data-req="1" placeholder="ex.: PAYROLL – calculul salariilor; …"></textarea></div>
+
+      <h3>C. SmartBill Conta</h3>
+      <div class="mcq" data-q="m1_q_sb" data-label="SmartBill Conta – unde rulează" data-m="m1" data-ok="a">
+        <div class="q">9. Citește articolul <a href="https://contabilul.manager.ro/a/22863/smart-bill-ofera-acces-public-la-smartbill-conta.html" target="_blank" rel="noopener">„Smart Bill oferă acces public la SmartBill Conta”</a> (articol din 2018). Unde rulează SmartBill Conta și ce îți trebuie ca s-o folosești?</div>
+        <label><input type="radio" name="m1_q_sb" value="a"> a) e o aplicație online, rulează pe serverele Amazon Web Services; îți trebuie doar un calculator și internet</label>
+        <label><input type="radio" name="m1_q_sb" value="b"> b) se instalează de pe CD, fără internet</label>
+        <label><input type="radio" name="m1_q_sb" value="c"> c) merge doar pe casa de marcat</label>
+        <label><input type="radio" name="m1_q_sb" value="d"> d) se folosește doar la ANAF</label>
+      </div>
+      <div class="mcq" data-q="m1_q_sb_d112" data-label="SmartBill Conta – declarația din modulul de salarii" data-m="m1" data-ok="c">
+        <div class="q">10. În același articol: ce declarație generează modulul de salarii din SmartBill Conta?</div>
+        <label><input type="radio" name="m1_q_sb_d112" value="a"> a) D300</label>
+        <label><input type="radio" name="m1_q_sb_d112" value="b"> b) D394</label>
+        <label><input type="radio" name="m1_q_sb_d112" value="c"> c) D112</label>
+        <label><input type="radio" name="m1_q_sb_d112" value="d"> d) D101</label>
+      </div>
+
+      <h3>D. Compară și alege</h3>
+      <p>Completează tabelul cu ce ai aflat mai sus (scrie scurt).</p>
+      <div class="tblwrap"><table>
+        <tr><th>Criteriu</th><th>SAGA C</th><th>WinMENTOR</th><th>SmartBill Conta</th></tr>
+        <tr><td>Se instalează pe calculator sau se folosește online?</td>
+          <td><input type="text" class="w" data-q="m1_t_saga_inst" data-label="Tabel – SAGA C instalare" data-m="m1" data-req="1" placeholder="pe calculator (Windows)"></td>
+          <td><input type="text" class="w" data-q="m1_t_wm_inst" data-label="Tabel – WinMENTOR instalare" data-m="m1" data-req="1"></td>
+          <td><input type="text" class="w" data-q="m1_t_sb_inst" data-label="Tabel – SmartBill instalare" data-m="m1" data-req="1"></td></tr>
+        <tr><td>Un modul / o funcție importantă</td>
+          <td><input type="text" class="w" data-q="m1_t_saga_mod" data-label="Tabel – SAGA C modul" data-m="m1" data-req="1"></td>
+          <td><input type="text" class="w" data-q="m1_t_wm_mod" data-label="Tabel – WinMENTOR modul" data-m="m1" data-req="1"></td>
+          <td><input type="text" class="w" data-q="m1_t_sb_mod" data-label="Tabel – SmartBill modul" data-m="m1" data-req="1"></td></tr>
+      </table></div>
+      <div class="field"><label>11. Tu ești contabil. Ce program i-ai recomanda unui <b>patron de restaurant</b> care vrea să-și vadă cifrele și de acasă, de pe laptop? Ce program ai alege pentru <b>școala noastră</b>, la ore? Explică în 2–3 propoziții de ce.</label>
+        <textarea data-q="m1_alegere" data-label="Alegerea softului (argumentare)" data-m="m1" data-req="1"></textarea></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m1')">✔ Am terminat misiunea 1</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M2 ====================== -->
+  <div class="mission" data-m="m2" data-title="Misiunea 2 – Harta SAGA">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M2</span><div><h2>Harta SAGA: meniuri, ferestre, butoane</h2>
+        <div class="tags"><span class="tag">Ziua 1</span><span class="tag t">13.1.2 · 13.2.2 · 13.3.2</span><span class="tag">⏱ 75 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> pornești SAGA C și înveți unde se află fiecare comandă. La final știi „harta” programului.</div>
+
+      <h3>Pasul A – Pornesc SAGA C</h3>
+      <ol class="steps chk">
+        <li>Pe Desktop (ecranul principal), dă <b>dublu-click</b> pe iconița <b>SAGA C</b>. Dacă nu o găsești, apasă tasta <kbd>⊞ Win</kbd>, scrie <i>SAGA</i> și apasă <kbd>Enter</kbd>.</li>
+        <li>Se deschide o fereastră mică în care programul îți cere <b>data de lucru</b>. Șterge data afișată și scrie <span class="val">31.12.2026</span>. Abia apoi dă click pe <span class="btn-s">Accept</span>.
+          <div class="note info">De ce 31.12.2026? Pentru că vom lucra pe luna decembrie 2026. Data de lucru o vei schimba la fiecare document, după data scrisă pe el.</div></li>
+        <li>Apare fereastra cu <b>lista societăților</b> (firmelor). Dacă profesorul ți-a spus să lucrezi pe o firmă de probă, dă dublu-click pe ea. Dacă lista e goală, nu-i nimic: meniurile le vei explora în Misiunea 3, după ce îți creezi firma. Citește totuși pașii de mai jos, ca să știi ce urmează.</li>
+      </ol>
+
+      <h3>Pasul B – Meniul principal</h3>
+      <p>Sus, în fereastra SAGA, ai <b>meniul principal</b>: <span class="path">Fișiere</span> <span class="path">Operații</span> <span class="path">Situații-Listări</span> <span class="path">Diverse</span> <span class="path">Administrare</span> <span class="path">Ajutor</span>.</p>
+      <ol class="steps chk">
+        <li>Dă <b>un singur click</b> pe <span class="path">Fișiere</span>. Se deschide o listă (un <b>submeniu</b>) cu <i>nomenclatoarele</i>: listele de bază ale firmei (terți, plan de conturi, gestiuni, articole, salariați…). Nu da click pe nimic din listă încă.</li>
+        <li>Fă o captură de ecran cu meniul <span class="path">Fișiere</span> deschis și încarc-o în chenarul 1 de mai jos.</li>
+        <li>Apasă <kbd>Esc</kbd> ca să închizi lista. Dă click pe <span class="path">Operații</span>. Aici sunt <i>documentele</i> lunii: intrări, ieșiri, registrul de casă, jurnalul de bancă, state de salarii, închiderea lunii. Fă captura și încarc-o în chenarul 2.</li>
+        <li>Deschide pe rând și <span class="path">Situații-Listări</span> (rapoartele: balanțe, fișe de cont, registre), <span class="path">Diverse</span> și <span class="path">Administrare</span> (configurarea firmei). Uită-te ce conține fiecare.</li>
+      </ol>
+      <div class="shot" data-key="m2_fisiere" data-label="M2 – meniul Fișiere deschis" data-m="m2" data-min="1"><div class="lab">1. Captură: meniul „Fișiere” deschis</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="shot" data-key="m2_operatii" data-label="M2 – meniul Operații deschis" data-m="m2" data-min="1"><div class="lab">2. Captură: meniul „Operații” deschis</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul C – Vânătoarea de comenzi</h3>
+      <p>Pentru fiecare lucru din tabel: alege în ce <b>meniu principal</b> se află (lista din coloana a doua) și scrie <b>exact numele comenzii</b> din submeniu, așa cum îl vezi în SAGA. Fișa îți arată imediat dacă meniul ales e corect.</p>
+      <div class="tblwrap"><table id="tabVanatoare"><tr><th>#</th><th>Ce caut</th><th>Meniul principal</th><th>Numele exact al comenzii (din SAGA)</th></tr></table></div>
+
+      <h3>Pasul D – Ferestrele și butoanele</h3>
+      <ol class="steps chk">
+        <li>Dă click pe <span class="path">Fișiere</span> → <span class="path">Terți</span>. Se deschide o <b>fereastră-listă</b>: un tabel cu toți furnizorii și clienții (acum e gol).</li>
+        <li>Uită-te la <b>bara de butoane</b> a ferestrei (rândul de butoane de sus sau de jos). Ține mouse-ul nemișcat câteva secunde deasupra fiecărui buton: apare un mic text cu numele lui.</li>
+      </ol>
+      <div class="field"><label>Scrie numele a <u>cel puțin 4 butoane</u> din fereastra Terți și la ce folosește fiecare (de exemplu: Adaug – adaug un terț nou).</label>
+        <textarea data-q="m2_butoane" data-label="Butoanele ferestrei Terți" data-m="m2" data-req="1"></textarea></div>
+      <div class="mcq" data-q="m2_q_formular" data-label="Fereastră-listă vs. formular" data-m="m2" data-ok="b">
+        <div class="q">Când apeși <span class="btn-s">Adaug</span> în fereastra Terți se deschide un loc în care completezi datele unui singur terț (nume, cod fiscal, adresă…). Cum se numește acest tip de fereastră?</div>
+        <label><input type="radio" name="m2_q_formular" value="a"> a) fereastră-listă (tabel cu mai multe înregistrări)</label>
+        <label><input type="radio" name="m2_q_formular" value="b"> b) fereastră-formular (fișă cu câmpurile unei singure înregistrări)</label>
+        <label><input type="radio" name="m2_q_formular" value="c"> c) raport de tipărit</label>
+      </div>
+      <ol class="steps chk">
+        <li>Închide fereastra Terți cu butonul de ieșire al ferestrei (sau cu <kbd>Esc</kbd>).</li>
+        <li><b>Doar cu tastatura:</b> apasă o dată tasta <kbd>Alt</kbd>. În meniul principal apar litere subliniate. Apasă litera subliniată din <i>Fișiere</i>, apoi mergi cu săgețile <kbd>↓</kbd> până la <i>Plan de conturi</i> și apasă <kbd>Enter</kbd>. Fereastra se deschide fără mouse! Închide-o cu <kbd>Esc</kbd>.</li>
+      </ol>
+      <div class="field"><label>Ce taste ai apăsat ca să deschizi „Plan de conturi” doar cu tastatura? (scrie-le în ordine)</label>
+        <input type="text" class="w" data-q="m2_tastatura" data-label="Deschiderea Planului de conturi cu tastatura" data-m="m2" data-req="1" placeholder="ex.: Alt, F, ↓, ↓, Enter"></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m2')">✔ Am terminat misiunea 2</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M3 ====================== -->
+  <div class="mission" data-m="m3" data-title="Misiunea 3 – Înființez firma">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M3</span><div><h2>Înființez firma GAME ZONE în SAGA</h2>
+        <div class="tags"><span class="tag">Ziua 1</span><span class="tag t">13.1.3 · 13.2.3 · 13.3.3</span><span class="tag">⏱ 75 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> creezi în SAGA firma ta, cu datele de mai jos, și introduci banii cu care pornește firma (soldurile inițiale).</div>
+      <h3>Datele firmei tale</h3>
+      <div class="firm" id="dateFirma"></div>
+      <div class="note info">Toate datele sunt <b>fictive</b> (inventate pentru exercițiu). Codul fiscal are cifra de control corectă, ca SAGA să-l accepte.</div>
+
+      <h3>Pasul A – Creez firma</h3>
+      <ol class="steps chk">
+        <li>În SAGA, dă click pe <span class="path">Administrare</span> → <span class="path">Configurare societăți</span>. (Dacă SAGA ți-a deschis direct lista societăților la pornire, ești deja în locul potrivit.)</li>
+        <li>Dă click pe butonul <span class="btn-s">Adaug</span>. Se deschide formularul firmei noi.</li>
+        <li>Completează, pe rând, câmpurile cu datele din tabelul de mai sus: <b>Denumire</b> → <span class="val" data-fill="firma"></span>, <b>Cod fiscal</b> → <span class="val" data-fill="cif"></span>, <b>Nr. Reg. Com.</b> → <span class="val" data-fill="regcom"></span>. Treci de la un câmp la altul cu <kbd>Tab</kbd> sau cu click.
+          <div class="note warn">Dacă după ce scrii codul fiscal SAGA încearcă să aducă date de la ANAF și afișează o firmă reală sau un mesaj de eroare, închide mesajul și scrie de mână denumirea firmei tale.</div></li>
+        <li>Completează <b>adresa</b> (localitate, județ, stradă) și, dacă îți cere, <b>codul CAEN</b> <span class="val">4741</span> (dacă lista programului are coduri CAEN noi, Rev. 3, alege <span class="val">4740</span>) și <b>capitalul social</b> <span class="val">20000</span>.</li>
+        <li>Caută opțiunea pentru <b>TVA</b> și alege: <b>plătitor de TVA</b> (bifat), perioada fiscală <b>lunară</b>, <b>fără</b> TVA la încasare.</li>
+        <li>Unde ți se cere <b>luna/data de începere a lucrului cu programul</b>, alege <span class="val">decembrie 2026</span>.</li>
+        <li>Dacă formularul are câmp pentru <b>contul bancar</b>, scrie banca <span class="val">Banca Transilvania</span> și IBAN-ul <span class="val">RO65BTRLRONCRT0123456789</span>.</li>
+        <li>Salvează (butonul <span class="btn-s">Salvez</span> sau iconița cu dischetă). Fă o captură cu formularul completat înainte de a-l închide (chenarul 1).</li>
+      </ol>
+      <div class="shot" data-key="m3_firma" data-label="M3 – formularul firmei completat" data-m="m3" data-min="1"><div class="lab">1. Captură: datele firmei completate în SAGA</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul B – Soldurile inițiale (banii de start)</h3>
+      <p>Firma pornește în decembrie cu: <b>capital social</b> 20.000 lei, din care <b>19.000 lei în bancă</b> și <b>1.000 lei în casierie</b>.</p>
+      <ol class="steps chk">
+        <li>În fereastra firmei, dă click pe butonul <span class="btn-s">Preluare date contabile</span>. Se deschide un tabel cu planul de conturi și coloanele pentru solduri (de exemplu <i>Debit inițial an</i> și <i>Credit inițial an</i>).</li>
+        <li>Caută contul <span class="val">5121</span>: dă click pe iconița cu <b>binoclu</b> 🔍 (căutare) și scrie <i>5121</i>, apoi <kbd>Enter</kbd>. Pe rândul contului 5121, în coloana <b>Debit inițial an</b>, scrie <span class="val">19000</span> și salvează rândul.</li>
+        <li>La fel, la contul <span class="val">5311</span>, în coloana <b>Debit inițial an</b>, scrie <span class="val">1000</span> și salvează.</li>
+        <li>La contul <span class="val">1012</span>, în coloana <b>Credit inițial an</b>, scrie <span class="val">20000</span> și salvează.</li>
+        <li>Uită-te la <b>totalurile</b> de jos ale coloanelor. Totalul debitor trebuie să fie <b>egal</b> cu cel creditor (20.000 = 20.000). Fă o captură (chenarul 2).</li>
+        <li>Dă click pe <span class="btn-s">Validez</span>, apoi pe butonul de ieșire. Ieși și din fereastra firmei.</li>
+        <li>În lista societăților, dă dublu-click pe firma ta ca să intri pe ea. Meniurile programului devin active.</li>
+      </ol>
+      <div class="shot" data-key="m3_preluare" data-label="M3 – preluare date contabile (totaluri egale)" data-m="m3" data-min="1"><div class="lab">2. Captură: ecranul „Preluare date contabile” cu totalurile egale</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="field"><label>Cât este totalul coloanei Debit inițial an? (scrie doar cifre)</label>
+        <input type="text" data-q="m3_totdebit" data-label="Total debit inițial" data-m="m3" data-req="1" data-num="20000"> <span class="fb"></span></div>
+      <div class="mcq" data-q="m3_q_tip" data-label="Ce fel de cont este 5121" data-m="m3" data-ok="a">
+        <div class="q">Contul 5121 „Conturi la bănci în lei” e un cont de activ. De ce soldul lui inițial se scrie în coloana <i>Debit</i>?</div>
+        <label><input type="radio" name="m3_q_tip" value="a"> a) pentru că la conturile de activ soldul este debitor</label>
+        <label><input type="radio" name="m3_q_tip" value="b"> b) pentru că banii se datorează băncii</label>
+        <label><input type="radio" name="m3_q_tip" value="c"> c) pentru că așa am ales la întâmplare</label>
+      </div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m3')">✔ Am terminat misiunea 3</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M4 ====================== -->
+  <div class="mission" data-m="m4" data-title="Misiunea 4 – Dosarul încurcat">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M4</span><div><h2>Dosarul încurcat: pregătesc documentele</h2>
+        <div class="tags"><span class="tag">Ziua 1</span><span class="tag t">13.2.3 · 13.2.4</span><span class="tag">⏱ 60 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> ai primit de la patron dosarul cu documentele lunii decembrie, amestecate. Înainte de a le introduce în SAGA, un contabil bun le <b>verifică</b> și le <b>sortează</b>. Atenție: <b>unul dintre documente are o greșeală!</b></div>
+      <h3>Pasul A – Verific documentele</h3>
+      <p>Citește fiecare document de mai jos. Verifică dacă <b>totalul fără TVA × 21% = TVA</b> și dacă <b>totalul cu TVA</b> e corect adunat. Folosește calculatorul din Windows (<kbd>⊞ Win</kbd>, scrii <i>calc</i>, <kbd>Enter</kbd>).</p>
+      <div class="docs" id="dosarM4"></div>
+      <h3>Pasul B – Am găsit greșeala?</h3>
+      <div class="field"><label>Care document are o greșeală?</label>
+        <select id="capcanaDoc" data-q="m4_capcana_doc" data-label="Documentul greșit" data-m="m4"><option value="">— alege —</option></select></div>
+      <div class="mcq" data-q="m4_capcana_motiv" data-label="Care este greșeala" data-m="m4" data-ok="b" data-nofb="1">
+        <div class="q">Ce greșeală are?</div>
+        <label><input type="radio" name="m4_capcana_motiv" value="a"> a) lipsește codul fiscal al furnizorului</label>
+        <label><input type="radio" name="m4_capcana_motiv" value="b"> b) TVA-ul este calculat cu 19% în loc de 21%</label>
+        <label><input type="radio" name="m4_capcana_motiv" value="c"> c) data este din anul greșit</label>
+        <label><input type="radio" name="m4_capcana_motiv" value="d"> d) cantitatea nu este scrisă</label>
+      </div>
+      <div class="row"><button class="btn" onclick="verificaCapcana()">Verifică</button><span id="capcanaFb" class="fb"></span></div>
+      <div id="capcanaOk" class="hidden">
+        <div class="note ok">🎯 Bravo, contabile! Ai cerut furnizorului o factură corectă. Iată factura nouă, <b>PP-0458</b>. În SAGA vei înregistra <b>doar factura corectă</b>, nu pe cea greșită.</div>
+        <div class="docs" id="docCorect"></div>
+      </div>
+      <h3>Pasul C – Sortez documentele</h3>
+      <p>Pentru fiecare document alege <b>categoria</b> (unde îl vei înregistra în SAGA) și scrie <b>numărul de ordine</b> (1 = primul în timp, 12 = ultimul). Documentele cu aceeași dată pot avea orice ordine între ele.</p>
+      <div class="tblwrap"><table id="tabSortare"><tr><th>Document</th><th>Data</th><th>Categoria (unde îl înregistrez)</th><th>Nr. de ordine</th><th></th></tr></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn" onclick="verificaSortare()">Verifică sortarea</button><span id="sortFb" class="fb"></span></div>
+      <div class="row" style="margin-top:14px"><button class="btn green big" onclick="terminaMisiunea('m4')">✔ Am terminat misiunea 4</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M5 ====================== -->
+  <div class="mission" data-m="m5" data-title="Misiunea 5 – Detectivul de conturi">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M5</span><div><h2>Detectivul de conturi (Planul de conturi)</h2>
+        <div class="tags"><span class="tag">Ziua 2</span><span class="tag t">13.1.4 · 13.2.5 · 13.3.4</span><span class="tag">⏱ 75 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> înainte să lași SAGA să facă înregistrările, le „ghicești” tu: pentru fiecare operație alegi <b>contul debitor</b> și <b>contul creditor</b>. Apoi verifici conturile în Planul de conturi din SAGA.</div>
+      <h3>Pasul A – Caut conturile în SAGA</h3>
+      <ol class="steps chk">
+        <li>În SAGA, dă click pe <span class="path">Fișiere</span> → <span class="path">Plan de conturi</span>.</li>
+        <li>Folosește căutarea (iconița cu <b>binoclu</b> 🔍 sau scrie direct simbolul contului) și caută pe rând conturile din tabelul de mai jos. Scrie denumirea lor exact cum apare în SAGA.</li>
+      </ol>
+      <div class="tblwrap"><table>
+        <tr><th>Cont</th><th>Denumirea din SAGA</th><th>Tipul contului</th></tr>
+        <tr><td><b>371</b></td><td><input type="text" class="w" data-q="m5_den_371" data-label="Denumire 371" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_371" data-label="Tip 371" data-m="m5" data-ok="A" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>401</b></td><td><input type="text" class="w" data-q="m5_den_401" data-label="Denumire 401" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_401" data-label="Tip 401" data-m="m5" data-ok="P" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>4111</b></td><td><input type="text" class="w" data-q="m5_den_4111" data-label="Denumire 4111" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_4111" data-label="Tip 4111" data-m="m5" data-ok="A" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>4426</b></td><td><input type="text" class="w" data-q="m5_den_4426" data-label="Denumire 4426" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_4426" data-label="Tip 4426" data-m="m5" data-ok="A" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>4427</b></td><td><input type="text" class="w" data-q="m5_den_4427" data-label="Denumire 4427" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_4427" data-label="Tip 4427" data-m="m5" data-ok="P" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>607</b></td><td><input type="text" class="w" data-q="m5_den_607" data-label="Denumire 607" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_607" data-label="Tip 607" data-m="m5" data-ok="A" data-req="1"><option value="">—</option><option value="A">Activ (cheltuială)</option><option value="P">Pasiv (venit)</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>707</b></td><td><input type="text" class="w" data-q="m5_den_707" data-label="Denumire 707" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_707" data-label="Tip 707" data-m="m5" data-ok="P" data-req="1"><option value="">—</option><option value="A">Activ (cheltuială)</option><option value="P">Pasiv (venit)</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+        <tr><td><b>121</b></td><td><input type="text" class="w" data-q="m5_den_121" data-label="Denumire 121" data-m="m5" data-req="1"></td><td><select data-q="m5_tip_121" data-label="Tip 121" data-m="m5" data-ok="B" data-req="1"><option value="">—</option><option value="A">Activ</option><option value="P">Pasiv</option><option value="B">Bifuncțional</option></select> <span class="fb"></span></td></tr>
+      </table></div>
+      <div class="shot" data-key="m5_plan" data-label="M5 – Planul de conturi (un cont căutat)" data-m="m5" data-min="1"><div class="lab">Captură: fereastra „Plan de conturi” cu unul dintre conturile căutate</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul B – Formulele contabile</h3>
+      <details class="help"><summary>🧠 Regula de aur (deschide dacă ai nevoie)</summary><div>
+        <p><b>Activ</b> (ce are firma: marfă, bani, creanțe; cheltuieli): <b>crește pe debit</b>, scade pe credit.</p>
+        <p><b>Pasiv</b> (de unde vin banii: capital, datorii; venituri): <b>crește pe credit</b>, scade pe debit.</p>
+        <p>Formula se scrie <b>Debit = Credit</b>, de exemplu <i>371 = 401</i>: crește marfa (activ, debit) și crește datoria la furnizor (pasiv, credit).</p>
+      </div></details>
+      <p>Alege contul debitor și cel creditor pentru fiecare operație. Dacă ai greșit, mai încearcă.</p>
+      <div class="tblwrap"><table id="tabFormule"><tr><th>#</th><th>Operația (documentul)</th><th class="n">Suma</th><th>Debit</th><th>Credit</th><th></th></tr></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn" onclick="verificaFormule()">Verifică formulele</button><span id="formFb" class="fb"></span></div>
+      <div class="row" style="margin-top:14px"><button class="btn green big" onclick="terminaMisiunea('m5')">✔ Am terminat misiunea 5</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M6 ====================== -->
+  <div class="mission" data-m="m6" data-title="Misiunea 6 – Nomenclatoarele">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M6</span><div><h2>Nomenclatoarele: gestiunea, partenerii, articolele</h2>
+        <div class="tags"><span class="tag">Ziua 2</span><span class="tag t">13.1.3 · 13.2.3 · 13.2.4</span><span class="tag">⏱ 45 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> „înveți” SAGA cine sunt partenerii tăi și ce produse vinzi. Fără nomenclatoare, nu poți introduce facturi.</div>
+
+      <h3>Pasul A – Gestiunea (magazinul)</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Fișiere</span> → <span class="path">Gestiuni</span>.</li>
+        <li>Click pe <span class="btn-s">Adaug</span>.</li>
+        <li>La <b>Denumire</b> scrie <span class="val">MAGAZIN</span>.</li>
+        <li>La <b>Tip gestiune</b> alege <span class="val">cantitativ-valoric</span>. (Asta înseamnă că SAGA ține evidența fiecărui produs, pe cantități și pe valoare.)</li>
+        <li>La <b>Gestionar</b> scrie numele tău.</li>
+        <li>Salvează (<span class="btn-s">Salvez</span>) și fă captura (chenarul 1). Apoi ieși din fereastră.</li>
+      </ol>
+      <div class="shot" data-key="m6_gestiune" data-label="M6 – gestiunea MAGAZIN" data-m="m6" data-min="1"><div class="lab">1. Captură: gestiunea MAGAZIN salvată</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul B – Terții: furnizorii și clienții</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Fișiere</span> → <span class="path">Terți</span>. Fereastra are o parte (sau o filă) pentru <b>Furnizori</b> și una pentru <b>Clienți</b>.</li>
+        <li>Mergi la <b>Furnizori</b>. Click pe <span class="btn-s">Adaug</span> și completează primul furnizor din tabelul de mai jos: <b>Denumire</b>, <b>Cod fiscal</b>, <b>Nr. Reg. Com.</b>, <b>Localitate</b>, <b>Județ</b>, <b>Adresă</b>. Salvează. (Dacă SAGA încearcă să aducă date de la ANAF și apare altă firmă sau o eroare, închide mesajul și scrie datele de mână.)</li>
+        <li>Repetă pentru al doilea furnizor.</li>
+        <li>Mergi la <b>Clienți</b> și adaugă, la fel, cei 3 clienți.</li>
+        <li>Fă o captură cu lista furnizorilor și una cu lista clienților (chenarul 2 – poți pune 2 capturi).</li>
+      </ol>
+      <div class="tblwrap"><table id="tabTerti"></table></div>
+      <div class="shot" data-key="m6_terti" data-label="M6 – lista furnizorilor și a clienților" data-m="m6" data-min="1"><div class="lab">2. Capturi: lista furnizorilor și lista clienților</div><div class="hint">Click aici → Ctrl+V (de două ori, câte o captură)</div></div>
+
+      <h3>Pasul C – Articolele (produsele)</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Fișiere</span> → <span class="path">Articole</span>.</li>
+        <li>Click pe <span class="btn-s">Adaug</span>. Completează: <b>Denumire</b> <span class="val">Căști gaming</span>, <b>UM</b> (unitate de măsură) <span class="val">buc</span>, <b>Tip</b> <span class="val">Mărfuri</span>, <b>Cota TVA</b> <span class="val">21%</span>, <b>Preț de vânzare</b> (fără TVA) <span class="val">160</span>. Salvează.</li>
+        <li>Adaugă la fel: <span class="val">Mouse gaming</span> – buc – Mărfuri – 21% – preț vânzare <span class="val">80</span>.</li>
+        <li>Adaugă: <span class="val">Tastatură mecanică</span> – buc – Mărfuri – 21% – preț vânzare <span class="val">240</span>.</li>
+        <li>Fă captura cu lista celor 3 articole (chenarul 3).</li>
+      </ol>
+      <div class="note info">Dacă fereastra <i>Articole</i> nu are câmpul „Preț de vânzare”, nu-i nimic: prețul îl vei scrie direct pe factura de ieșire.</div>
+      <div class="shot" data-key="m6_articole" data-label="M6 – lista articolelor" data-m="m6" data-min="1"><div class="lab">3. Captură: lista celor 3 articole</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m6')">✔ Am terminat misiunea 6</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M7 ====================== -->
+  <div class="mission" data-m="m7" data-title="Misiunea 7 – Luna decembrie în SAGA">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M7</span><div><h2>Luna decembrie în SAGA: înregistrez documentele</h2>
+        <div class="tags"><span class="tag">Ziua 2</span><span class="tag t">13.1.5 · 13.2.6 · 13.3.5</span><span class="tag">⏱ 3 ore</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> introduci în SAGA toate documentele din dosar, <b>în ordinea datelor</b>. Documentele le găsești în Misiunea 4 (sau apasă pe butonul de mai jos ca să le vezi aici).</div>
+      <details class="help"><summary>📁 Arată-mi dosarul cu documente</summary><div><div class="docs" id="dosarM7"></div></div></details>
+      <div class="note warn"><b>Regula nr. 1:</b> un document <u>nevalidat</u> nu ajunge în contabilitate. După ce introduci un document, apasă <span class="btn-s">Validez</span>!</div>
+
+      <h3>7.1 · Factura de la TECHDISTRIB (doc. 1, 02.12.2026) – Intrări</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Operații</span> → <span class="path">Intrări</span>. Fereastra are <b>două zone</b>: <b>sus</b> = antetul facturii (furnizor, număr, dată), <b>jos</b> = produsele de pe factură.</li>
+        <li>În zona de <b>sus</b>, click pe <span class="btn-s">Adaug</span>.</li>
+        <li>Completează: <b>Data</b> <span class="val">02.12.2026</span>, <b>Nr. document</b> <span class="val">TD-1201</span>, <b>Furnizor</b>: alege din listă <span class="val">TECHDISTRIB S.R.L.</span>, <b>Scadența</b> (data până la care plătești) <span class="val">31.12.2026</span>. Salvează antetul.</li>
+        <li>Treci în zona de <b>jos</b> și click pe <span class="btn-s">Adaug</span>.</li>
+        <li>La <b>Tip</b> alege <span class="val">Mărfuri</span>, la <b>Gestiune</b> <span class="val">MAGAZIN</span>, la <b>Articol</b> <span class="val">Căști gaming</span>. Scrie <b>Cantitate</b> <span class="val">60</span> și <b>Preț unitar</b> (fără TVA) <span class="val">90</span>. Verifică <b>Cota TVA 21%</b>. Salvează linia.</li>
+        <li>Adaugă a doua linie: <span class="val">Mouse gaming</span> – cantitate <span class="val">60</span> – preț <span class="val">50</span>. Salvează.</li>
+        <li>Adaugă a treia linie: <span class="val">Tastatură mecanică</span> – cantitate <span class="val">30</span> – preț <span class="val">150</span>. Salvează.</li>
+        <li>Verifică totalul facturii în SAGA: trebuie să fie <b>12.900 lei + TVA 2.709 lei = 15.609 lei</b>. Dacă nu e așa, verifică cantitățile și prețurile.</li>
+        <li>Click pe <span class="btn-s">Validez</span>. Dacă SAGA te întreabă de tipărirea NIR-ului (nota de recepție), poți închide fereastra de tipărire.</li>
+      </ol>
+      <div class="field"><label>Ce total (cu TVA) arată SAGA pentru factura TD-1201?</label>
+        <input type="text" data-q="m7_tot_td" data-label="Total factura TD-1201" data-m="m7" data-req="1" data-num="15609"> <span class="fb"></span></div>
+
+      <h3>7.2 · Factura corectă de la PROMO PRINT (doc. PP-0458, 03.12.2026) – Intrări</h3>
+      <ol class="steps chk">
+        <li>Tot în <span class="path">Operații</span> → <span class="path">Intrări</span>, zona de sus: <span class="btn-s">Adaug</span> → Data <span class="val">03.12.2026</span>, Nr. <span class="val">PP-0458</span>, Furnizor <span class="val">PROMO PRINT S.R.L.</span>. Salvează.</li>
+        <li>Zona de jos: <span class="btn-s">Adaug</span>. La <b>Tip</b> alege <span class="val">Servicii</span> (nu e marfă, deci nu intră în gestiune). Denumire: <span class="val">Servicii publicitate (flyere, bannere)</span>, cantitate <span class="val">1</span>, preț <span class="val">500</span>, TVA 21%.</li>
+        <li>Dacă linia are coloana <b>Cont</b>, scrie <span class="val">623</span> (Cheltuieli de protocol, reclamă și publicitate). Salvează linia.</li>
+        <li>Total: <b>500 + 105 = 605 lei</b>. Click pe <span class="btn-s">Validez</span>.</li>
+      </ol>
+
+      <h3>7.3 · Plata facturii TECHDISTRIB prin bancă (doc. 3, 04.12.2026)</h3>
+      <ol class="steps chk">
+        <li>În lista <i>Intrări</i>, click pe factura <b>TD-1201</b> ca s-o selectezi.</li>
+        <li>Click pe butonul <span class="btn-s">Plată</span>.</li>
+        <li>Completează: <b>Data</b> <span class="val">04.12.2026</span>, plata se face prin <b>bancă</b> – contul <span class="val">5121</span>, <b>Suma</b> <span class="val">15609</span>, document <span class="val">Extras 1</span> (sau OP 1). Salvează / confirmă.</li>
+        <li>Plata apare automat în <span class="path">Operații</span> → <span class="path">Jurnal de bancă</span>.</li>
+      </ol>
+
+      <h3>7.4 · Facturile către clienți (doc. 4, 5, 8) – Ieșiri</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Operații</span> → <span class="path">Ieșiri</span>. Și aici ai zona de sus (antet) și zona de jos (produse).</li>
+        <li>Sus: <span class="btn-s">Adaug</span> → Data <span class="val">07.12.2026</span>, Nr. <span class="val">GZ-0001</span> (dacă SAGA propune automat alt număr, îl poți lăsa), Client <span class="val">ESPORTS ARENA S.R.L.</span>, scadență <span class="val">31.12.2026</span>. Salvează.</li>
+        <li>Jos: <span class="btn-s">Adaug</span> → Tip <span class="val">Mărfuri</span>, Gestiune <span class="val">MAGAZIN</span>, Articol <span class="val">Căști gaming</span>, Cantitate <span class="val">40</span>, Preț unitar <span class="val">160</span>. Salvează. Apoi <span class="val">Mouse gaming</span> 40 buc × 80 și <span class="val">Tastatură mecanică</span> 20 buc × 240.</li>
+        <li>Verifică totalul: <b>14.400 + 3.024 = 17.424 lei</b>. Click pe <span class="btn-s">Validez</span>. Dacă se deschide fereastra de tipărire a facturii, o poți închide.</li>
+        <li>A doua factură: Data <span class="val">09.12.2026</span>, Nr. <span class="val">GZ-0002</span>, Client <span class="val">LAN PARTY CLUB S.R.L.</span>: Căști gaming 5 × 160 și Mouse gaming 10 × 80. Total <b>1.600 + 336 = 1.936 lei</b>. Validez.</li>
+        <li>A treia factură: Data <span class="val">16.12.2026</span>, Nr. <span class="val">GZ-0003</span>, Client <span class="val">GAMER HUB S.R.L.</span>: Căști gaming 10 × 160, Mouse gaming 10 × 80, Tastatură mecanică 5 × 240. Total <b>3.600 + 756 = 4.356 lei</b>. Validez.</li>
+      </ol>
+      <div class="field"><label>Ce total (cu TVA) arată SAGA pentru factura GZ-0001?</label>
+        <input type="text" data-q="m7_tot_gz1" data-label="Total factura GZ-0001" data-m="m7" data-req="1" data-num="17424"> <span class="fb"></span></div>
+
+      <h3>7.5 · Încasările și plățile prin casă și bancă (doc. 6, 7, 9)</h3>
+      <ol class="steps chk">
+        <li><b>Doc. 6 – încasarea în numerar de la LAN PARTY CLUB (09.12):</b> în <span class="path">Operații</span> → <span class="path">Ieșiri</span> selectează factura <b>GZ-0002</b> → click <span class="btn-s">Încasare</span> → Data <span class="val">09.12.2026</span>, prin <b>casă</b> – contul <span class="val">5311</span>, suma <span class="val">1936</span>, document <span class="val">Chitanța 1</span>. Confirmă.</li>
+        <li><b>Doc. 7 – plata în numerar către PROMO PRINT (10.12):</b> în <span class="path">Operații</span> → <span class="path">Intrări</span> selectează factura <b>PP-0458</b> → <span class="btn-s">Plată</span> → Data <span class="val">10.12.2026</span>, prin <b>casă</b> – contul <span class="val">5311</span>, suma <span class="val">605</span>, document <span class="val">DP 1</span>. Confirmă.</li>
+        <li><b>Doc. 9 – încasarea prin bancă de la ESPORTS ARENA (18.12):</b> în <span class="path">Operații</span> → <span class="path">Ieșiri</span> selectează <b>GZ-0001</b> → <span class="btn-s">Încasare</span> → Data <span class="val">18.12.2026</span>, prin <b>bancă</b> – contul <span class="val">5121</span>, suma <span class="val">17424</span>, document <span class="val">Extras 2</span>. Confirmă.</li>
+      </ol>
+
+      <h3>7.6 · Ridicarea de numerar și comisionul băncii (doc. 10, 11, 12)</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Operații</span> → <span class="path">Jurnal de bancă</span>.</li>
+        <li>Sus: <span class="btn-s">Adaug</span> → Data <span class="val">21.12.2026</span>. Salvează.</li>
+        <li>Jos (detaliile): <span class="btn-s">Adaug</span> → Explicație <span class="val">Ridicare numerar pentru casierie</span>, <b>Cont</b> corespondent <span class="val">581</span> (Viramente interne), la <b>Plată</b> scrie <span class="val">1000</span>. Salvează.</li>
+        <li>Tot în <i>Jurnal de bancă</i>: <span class="btn-s">Adaug</span> sus → Data <span class="val">31.12.2026</span>; jos → Explicație <span class="val">Comision administrare cont</span>, Cont <span class="val">627</span>, Plată <span class="val">25</span>. Salvează. Dacă fereastra are <span class="btn-s">Validez</span>, validează.</li>
+        <li>Click pe <span class="path">Operații</span> → <span class="path">Registru de casă</span>. Sus: <span class="btn-s">Adaug</span> → Data <span class="val">21.12.2026</span>. Jos: Explicație <span class="val">Numerar ridicat de la bancă</span>, Cont <span class="val">581</span>, la <b>Încasare</b> <span class="val">1000</span>. Salvează (și validează, dacă e cazul).</li>
+        <li>Uită-te în <i>Registrul de casă</i> la <b>soldul final</b> al casei la 31.12.2026.</li>
+      </ol>
+      <div class="field"><label>Ce sold are casa (5311) la 31.12.2026, după toate operațiile?</label>
+        <input type="text" data-q="m7_sold_casa" data-label="Sold casă 31.12" data-m="m7" data-req="1" data-num="3331"> <span class="fb"></span></div>
+
+      <h3>Capturi pentru misiunea 7</h3>
+      <div class="shot" data-key="m7_intrari" data-label="M7 – lista Intrări (2 facturi validate)" data-m="m7" data-min="1"><div class="lab">1. Captură: lista „Intrări” cu cele 2 facturi validate</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="shot" data-key="m7_iesiri" data-label="M7 – lista Ieșiri (3 facturi validate)" data-m="m7" data-min="1"><div class="lab">2. Captură: lista „Ieșiri” cu cele 3 facturi validate</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="shot" data-key="m7_casa" data-label="M7 – Registrul de casă" data-m="m7" data-min="1"><div class="lab">3. Captură: Registrul de casă (cu soldul)</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="shot" data-key="m7_banca" data-label="M7 – Jurnalul de bancă" data-m="m7" data-min="1"><div class="lab">4. Captură: Jurnalul de bancă</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m7')">✔ Am terminat misiunea 7</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M8 ====================== -->
+  <div class="mission" data-m="m8" data-title="Misiunea 8 – Salariul vânzătorului">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M8</span><div><h2>Salariul vânzătorului: angajatul și statul de salarii</h2>
+        <div class="tags"><span class="tag">Ziua 3</span><span class="tag t">13.1.5 · 13.2.6 · 13.3.5</span><span class="tag">⏱ 75 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> angajezi în SAGA un vânzător și lași programul să calculeze salariul și să facă singur înregistrările contabile.</div>
+
+      <h3>Pasul A – Adaug angajatul</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Fișiere</span> → <span class="path">Salariați</span>.</li>
+        <li>Click pe <span class="btn-s">Adaug</span>. Se deschide fișa salariatului.</li>
+        <li>Completează datele din tabelul de mai jos. Dacă fișa are mai multe file (pagini), treci prin fiecare și completează ce găsești din tabel. Ce nu e în tabel, lasă cum propune programul.</li>
+        <li>Salvează (<span class="btn-s">Salvez</span>), fă captura (chenarul 1) și ieși din fereastră.</li>
+      </ol>
+      <div class="tblwrap"><table>
+        <tr><th>Câmp</th><th>Ce scrii</th></tr>
+        <tr><td>Nume</td><td><span class="val">MARINESCU</span></td></tr>
+        <tr><td>Prenume</td><td><span class="val">ALEX</span></td></tr>
+        <tr><td>CNP</td><td><span class="val">1950315351231</span> (fictiv, cu cifră de control corectă)</td></tr>
+        <tr><td>Data angajării</td><td><span class="val">01.12.2026</span></td></tr>
+        <tr><td>Funcția / Cod COR</td><td><span class="val">Vânzător</span> / <span class="val">522101</span></td></tr>
+        <tr><td>Tip contract</td><td>normă întreagă (8 ore/zi), perioadă nedeterminată</td></tr>
+        <tr><td>Salar de încadrare (brut)</td><td><span class="val">6500</span> lei</td></tr>
+        <tr><td>Persoane în întreținere</td><td><span class="val">0</span></td></tr>
+        <tr><td>Funcție de bază</td><td>da (bifat)</td></tr>
+      </table></div>
+      <div class="shot" data-key="m8_salariat" data-label="M8 – fișa salariatului" data-m="m8" data-min="1"><div class="lab">1. Captură: fișa salariatului MARINESCU ALEX</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul B – Generez statul de salarii pe decembrie</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Operații</span> → <span class="path">State de salarii</span>.</li>
+        <li>Verifică să fie selectată luna <span class="val">decembrie 2026</span>.</li>
+        <li>Click pe <span class="btn-s">Adaug</span> (sau pe butonul de generare a statului pentru lună). SAGA adaugă salariatul în stat și calculează automat salariul.</li>
+        <li>Verifică pe rândul salariatului: <b>zile/ore lucrate</b> = toată luna, <b>salariul brut</b> = 6.500 lei.</li>
+        <li>Click pe <span class="btn-s">Salvez</span>, apoi pe <span class="btn-s">Validez</span>. La validare, SAGA face singur înregistrările contabile ale salariului (641, 421, 4315, 4316, 444, 646, 436).</li>
+        <li>Fă captura cu statul de salarii validat (chenarul 2). Dacă apare fereastra de tipărire, o poți închide.</li>
+      </ol>
+      <h4>Citește din statul de salarii și scrie sumele:</h4>
+      <div class="tblwrap"><table>
+        <tr><th>Element</th><th>Suma din SAGA (lei)</th></tr>
+        <tr><td>Salariul brut</td><td><input type="text" data-q="m8_brut" data-label="Salariul brut" data-m="m8" data-req="1" data-num="6500"> <span class="fb"></span></td></tr>
+        <tr><td>CAS (contribuția la pensie, 25%)</td><td><input type="text" data-q="m8_cas" data-label="CAS" data-m="m8" data-req="1" data-num="1625"> <span class="fb"></span></td></tr>
+        <tr><td>CASS (contribuția la sănătate, 10%)</td><td><input type="text" data-q="m8_cass" data-label="CASS" data-m="m8" data-req="1" data-num="650"> <span class="fb"></span></td></tr>
+        <tr><td>Impozitul pe salariu (10%)</td><td><input type="text" data-q="m8_imp" data-label="Impozit" data-m="m8" data-req="1" data-num="423"> <span class="fb"></span></td></tr>
+        <tr><td>Salariul net (de plată)</td><td><input type="text" data-q="m8_net" data-label="Salariul net" data-m="m8" data-req="1" data-num="3802"> <span class="fb"></span></td></tr>
+        <tr><td>CAM (contribuția angajatorului, 2,25%)</td><td><input type="text" data-q="m8_cam" data-label="CAM" data-m="m8" data-req="1" data-num="146"> <span class="fb"></span></td></tr>
+      </table></div>
+      <div class="note info">Dacă o sumă din SAGA nu se potrivește (fișa o arată cu roșu), scrie totuși suma din SAGA și anunță profesorul: legislația salariilor se poate schimba, iar programul are mereu cotele la zi.</div>
+      <div class="shot" data-key="m8_stat" data-label="M8 – statul de salarii validat" data-m="m8" data-min="1"><div class="lab">2. Captură: statul de salarii pe decembrie, validat</div><div class="hint">Click aici → Ctrl+V</div></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m8')">✔ Am terminat misiunea 8</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== M9 ====================== -->
+  <div class="mission" data-m="m9" data-title="Misiunea 9 – Închid luna și verific">
+    <div class="card">
+      <div class="mhead"><span class="mnum">M9</span><div><h2>Închid luna și verific: codurile de control</h2>
+        <div class="tags"><span class="tag">Ziua 3</span><span class="tag t">13.1.6 · 13.2.7 · 13.3.6 · 13.1.7 · 13.2.8 · 13.3.7</span><span class="tag">⏱ 90 min</span></div></div></div>
+      <div class="goal"><b>Ce faci:</b> închizi luna decembrie (SAGA descarcă gestiunea, închide TVA-ul și calculează rezultatul), listezi rapoartele și verifici dacă cifrele tale sunt cele corecte.</div>
+
+      <h3>Pasul A – Închiderea lunii</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Operații</span> → <span class="path">Închidere lună</span>. Verifică să fie luna <span class="val">decembrie 2026</span>.</li>
+        <li>Fereastra arată o <b>listă de operații de închidere</b> (de exemplu descărcarea gestiunii, TVA, închiderea conturilor de venituri și cheltuieli). Ia-le pe rând, <b>de sus în jos</b>, și validează-le pe fiecare cu butonul de validare.</li>
+        <li>La fiecare operație poți vedea nota contabilă generată cu butonul <span class="btn-s">N.C.</span> (notă contabilă). Uită-te măcar la nota pentru descărcarea gestiunii: trebuie să vezi <b>607 = 371</b>.</li>
+        <li>La final, click pe <span class="btn-s">Validare închidere lună</span>.</li>
+        <li>Fă captura cu ecranul de închidere validat (chenarul 1).</li>
+      </ol>
+      <div class="shot" data-key="m9_inchidere" data-label="M9 – închiderea lunii validată" data-m="m9" data-min="1"><div class="lab">1. Captură: Închidere lună – operațiile validate</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul B – Balanța de verificare</h3>
+      <ol class="steps chk">
+        <li>Click pe <span class="path">Situații-Listări</span> → <span class="path">Balanțe</span>.</li>
+        <li>Alege perioada <span class="val">decembrie 2026</span> (de la 01.12.2026 la 31.12.2026) și balanța <b>sintetică</b>.</li>
+        <li>Click pe butonul de vizualizare pe ecran (sau tipărire → previzualizare). Se deschide balanța.</li>
+        <li>Găsește în balanță soldurile finale cerute mai jos și scrie-le în căsuțe. Căsuța se face <b style="color:#047857">verde</b> dacă suma e corectă.</li>
+        <li>Fă captura cu pagina din balanță unde se văd conturile (chenarul 2).</li>
+      </ol>
+      <div class="tblwrap"><table>
+        <tr><th>Cod de control</th><th>Contul</th><th>Sold final (lei)</th></tr>
+        <tr><td>🔑 1</td><td>371 – Mărfuri (sold debitor)</td><td><input type="text" data-q="m9_371" data-label="Sold 371" data-m="m9" data-req="1" data-hh="1ok62xc"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 2</td><td>4111 – Clienți (sold debitor)</td><td><input type="text" data-q="m9_4111" data-label="Sold 4111" data-m="m9" data-req="1" data-hh="1icqgvz"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 3</td><td>401 – Furnizori (sold)</td><td><input type="text" data-q="m9_401" data-label="Sold 401" data-m="m9" data-req="1" data-hh="7nm6al"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 4</td><td>5121 – Conturi la bănci în lei (sold debitor)</td><td><input type="text" data-q="m9_5121" data-label="Sold 5121" data-m="m9" data-req="1" data-hh="ls7z93"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 5</td><td>5311 – Casa în lei (sold debitor)</td><td><input type="text" data-q="m9_5311" data-label="Sold 5311" data-m="m9" data-req="1" data-hh="wyb51z"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 6</td><td>4423 – TVA de plată (sold creditor)</td><td><input type="text" data-q="m9_4423" data-label="Sold 4423" data-m="m9" data-req="1" data-hh="1p7ifg3"> <span class="fb"></span></td></tr>
+        <tr><td>🔑 7</td><td>121 – Profit sau pierdere (sold creditor = profit)</td><td><input type="text" data-q="m9_121" data-label="Sold 121" data-m="m9" data-req="1" data-hh="vjwtsf"> <span class="fb"></span></td></tr>
+      </table></div>
+      <details class="help"><summary>🔧 Un cod nu se face verde? Cum găsesc greșeala</summary><div>
+        <ol>
+          <li>Deschide <span class="path">Situații-Listări</span> → <span class="path">Fișe conturi</span>, scrie contul care nu se potrivește (de exemplu 5121) și vizualizează fișa.</li>
+          <li>Compară fiecare rând din fișă cu documentele din dosar: data, suma, explicația.</li>
+          <li>Greșeli frecvente: o factură nevalidată; o cantitate sau un preț greșit; factura greșită PP-0457 introdusă în loc de PP-0458; plata sau încasarea făcută din cont greșit (5121 în loc de 5311); închiderea lunii nefăcută.</li>
+          <li>Corectezi documentul (îl devalidezi, îl modifici, îl validezi din nou) și refaci închiderea lunii.</li>
+        </ol>
+      </div></details>
+      <div class="shot" data-key="m9_balanta" data-label="M9 – balanța de verificare" data-m="m9" data-min="1"><div class="lab">2. Captură: balanța de verificare pe decembrie 2026</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul C – Jurnalul de vânzări</h3>
+      <ol class="steps chk">
+        <li>Deschide jurnalul de vânzări din <span class="path">Situații-Listări</span> (secțiunea cu <b>jurnalele de TVA</b> – jurnal de vânzări / jurnal de cumpărări). Alege luna decembrie 2026 și vizualizează-l.</li>
+        <li>Verifică dacă apar cele 3 facturi (GZ-0001, GZ-0002, GZ-0003) și fă captura (chenarul 3).</li>
+      </ol>
+      <div class="shot" data-key="m9_jurnal" data-label="M9 – jurnalul de vânzări" data-m="m9" data-min="1"><div class="lab">3. Captură: jurnalul de vânzări pe decembrie 2026</div><div class="hint">Click aici → Ctrl+V</div></div>
+
+      <h3>Pasul D – Ce am aflat despre firma mea</h3>
+      <div class="tblwrap"><table>
+        <tr><td>Cifra de afaceri a lunii (rulajul creditor al contului 707), în lei</td><td><input type="text" data-q="m9_ca" data-label="Cifra de afaceri" data-m="m9" data-req="1" data-hh="kykeml"> <span class="fb"></span></td></tr>
+        <tr><td>Costul mărfurilor vândute (rulajul debitor al contului 607), în lei</td><td><input type="text" data-q="m9_607" data-label="Costul mărfurilor vândute" data-m="m9" data-req="1" data-hh="1rty946"> <span class="fb"></span></td></tr>
+        <tr><td>Câte căști gaming au rămas pe stoc la 31.12? (bucăți)</td><td><input type="text" data-q="m9_stoc_casti" data-label="Căști rămase pe stoc" data-m="m9" data-req="1" data-hh="7nq0xu"> <span class="fb"></span></td></tr>
+      </table></div>
+      <div class="field"><label>Explică în 2–3 propoziții de ce profitul lunii este mic, deși firma a vândut marfă de aproape 20.000 lei. (Gândește-te la cheltuielile lunii.)</label>
+        <textarea data-q="m9_concluzie" data-label="De ce profitul e mic" data-m="m9" data-req="1"></textarea></div>
+      <div class="row"><button class="btn green big" onclick="terminaMisiunea('m9')">✔ Am terminat misiunea 9</button></div>
+    </div>
+  </div>
+
+  <!-- ====================== FINAL ====================== -->
+  <div class="mission" data-m="final">
+    <div class="card">
+      <h2>📤 Trimit lucrarea</h2>
+      <p>Mai jos vezi ce ai terminat. Când toate misiunile au ✔, apasă butonul de trimitere. Profesorul primește răspunsurile și capturile tale.</p>
+      <div id="rezumat"></div>
+      <div class="row" style="margin-top:14px"><button class="btn green big" id="btnTrimite" onclick="trimite()">📤 Trimite lucrarea profesorului</button></div>
+      <div id="trimisMsg"></div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURARE – lipiți aici adresa scriptului Google (se termină în /exec)
+   ===================================================================== */
+const API_URL = "";
+
+/* ===================================================================== */
+const MISIUNI = [
+  {id:'start', zi:0, nav:'Cum lucrez'},
+  {id:'m1', zi:1, nav:'M1 Softuri'},
+  {id:'m2', zi:1, nav:'M2 Harta SAGA'},
+  {id:'m3', zi:1, nav:'M3 Firma'},
+  {id:'m4', zi:1, nav:'M4 Dosarul'},
+  {id:'m5', zi:2, nav:'M5 Conturi'},
+  {id:'m6', zi:2, nav:'M6 Nomenclatoare'},
+  {id:'m7', zi:2, nav:'M7 Luna în SAGA'},
+  {id:'m8', zi:3, nav:'M8 Salariul'},
+  {id:'m9', zi:3, nav:'M9 Închiderea'},
+  {id:'final', zi:4, nav:'📤 Trimit'}
+];
+const NIVELE = [[0,'Stagiar'],[3,'Contabil junior'],[6,'Contabil'],[9,'Expert contabil 🏆']];
+
+const TERTI = [
+  {tip:'Furnizor', den:'TECHDISTRIB S.R.L.', cif:'45234567', reg:'J35/2101/2019', loc:'Timișoara', jud:'Timiș', adr:'Calea Aradului nr. 120', ce:'marfă (accesorii gaming)'},
+  {tip:'Furnizor', den:'PROMO PRINT S.R.L.', cif:'45345670', reg:'J35/3302/2020', loc:'Timișoara', jud:'Timiș', adr:'Str. Gării nr. 15', ce:'servicii de publicitate'},
+  {tip:'Client', den:'ESPORTS ARENA S.R.L.', cif:'45567898', reg:'J35/4410/2021', loc:'Timișoara', jud:'Timiș', adr:'Bd. Liviu Rebreanu nr. 40', ce:'club de e-sport'},
+  {tip:'Client', den:'LAN PARTY CLUB S.R.L.', cif:'45678918', reg:'J35/5120/2022', loc:'Timișoara', jud:'Timiș', adr:'Str. Ion Ionescu de la Brad nr. 8', ce:'sală de jocuri'},
+  {tip:'Client', den:'GAMER HUB S.R.L.', cif:'45789126', reg:'J35/6230/2023', loc:'Timișoara', jud:'Timiș', adr:'Calea Șagului nr. 77', ce:'magazin online'}
+];
+
+const VANATOARE = [
+  ['Lista furnizorilor și a clienților','Fișiere'],
+  ['Planul de conturi','Fișiere'],
+  ['Gestiunile (magazine, depozite)','Fișiere'],
+  ['Articolele (produsele)','Fișiere'],
+  ['Salariații','Fișiere'],
+  ['Facturile primite de la furnizori','Operații'],
+  ['Facturile emise către clienți','Operații'],
+  ['Registrul de casă','Operații'],
+  ['Jurnalul de bancă','Operații'],
+  ['Statele de salarii','Operații'],
+  ['Închiderea lunii','Operații'],
+  ['Balanța de verificare','Situații-Listări'],
+  ['Fișa unui cont','Situații-Listări'],
+  ['Registrul jurnal','Situații-Listări'],
+  ['Datele firmei (configurarea societății)','Administrare']
+];
+const MENIURI = ['Fișiere','Operații','Situații-Listări','Diverse','Administrare','Ajutor'];
+
+const CONTURI = ['1012','121','371','401','4111','421','4315','4316','436','4423','4426','4427','444','5121','5311','581','607','623','627','641','646','707'];
+const FORMULE = [
+  ['Doc. 1 – marfa primită de la TECHDISTRIB (valoarea fără TVA)', 12900, '371','401'],
+  ['Doc. 1 – TVA-ul de pe factura TECHDISTRIB', 2709, '4426','401'],
+  ['Doc. PP-0458 – serviciile de publicitate (fără TVA)', 500, '623','401'],
+  ['Doc. 3 – plata furnizorului TECHDISTRIB prin bancă', 15609, '401','5121'],
+  ['Doc. 4 – vânzarea mărfii către ESPORTS ARENA (fără TVA)', 14400, '4111','707'],
+  ['Doc. 4 – TVA-ul de pe factura către ESPORTS ARENA', 3024, '4111','4427'],
+  ['Descărcarea gestiunii pentru marfa vândută (la închiderea lunii)', 11700, '607','371'],
+  ['Doc. 6 – încasarea în numerar de la LAN PARTY CLUB', 1936, '5311','4111'],
+  ['Doc. 7 – plata în numerar a facturii PROMO PRINT', 605, '401','5311'],
+  ['Doc. 9 – încasarea prin bancă de la ESPORTS ARENA', 17424, '5121','4111'],
+  ['Doc. 10 – ridicarea numerarului din bancă', 1000, '581','5121'],
+  ['Doc. 11 – numerarul intră în casierie', 1000, '5311','581'],
+  ['Doc. 12 – comisionul băncii', 25, '627','5121'],
+  ['Salariul brut al vânzătorului', 6500, '641','421'],
+  ['Reținerea CAS din salariu', 1625, '421','4315'],
+  ['Contribuția asiguratorie pentru muncă (CAM)', 146, '646','436'],
+  ['Închiderea lunii – TVA-ul de plată', 1302, '4427','4423']
+];
+
+/* ---------- documentele ---------- */
+function DOCUMENTE(F){
+  const firma = {den:F.firma, cif:F.cif, reg:F.regcom, adr:'Str. Pixelilor nr. 7, Timișoara, jud. Timiș', banca:'Banca Transilvania', iban:'RO65BTRLRONCRT0123456789'};
+  const t = n => TERTI.find(x=>x.den.startsWith(n));
+  const T = x => ({den:x.den, cif:x.cif, reg:x.reg, adr:x.adr+', '+x.loc+', jud. '+x.jud});
+  return [
+    {id:'D1', tip:'factura', titlu:'FACTURĂ', nr:'TD-1201', data:'02.12.2026', cat:'Intrări', furn:T(t('TECHDISTRIB')), cump:firma,
+      linii:[['Căști gaming','buc',60,90],['Mouse gaming','buc',60,50],['Tastatură mecanică','buc',30,150]], cota:21},
+    {id:'D2', tip:'factura', titlu:'FACTURĂ', nr:'PP-0457', data:'03.12.2026', cat:'Intrări', furn:T(t('PROMO')), cump:firma,
+      linii:[['Servicii publicitate (flyere, bannere)','serv',1,500]], cota:21, gresit:19},
+    {id:'D3', tip:'extras', nr:'1', data:'04.12.2026', cat:'Bancă', firma, sold0:19000,
+      op:[['Plată OP 1 – factura TD-1201 – TECHDISTRIB S.R.L.',15609,0]]},
+    {id:'D4', tip:'factura', titlu:'FACTURĂ', nr:'GZ-0001', data:'07.12.2026', cat:'Ieșiri', furn:firma, cump:T(t('ESPORTS')),
+      linii:[['Căști gaming','buc',40,160],['Mouse gaming','buc',40,80],['Tastatură mecanică','buc',20,240]], cota:21},
+    {id:'D5', tip:'factura', titlu:'FACTURĂ', nr:'GZ-0002', data:'09.12.2026', cat:'Ieșiri', furn:firma, cump:T(t('LAN PARTY')),
+      linii:[['Căști gaming','buc',5,160],['Mouse gaming','buc',10,80]], cota:21},
+    {id:'D6', tip:'chitanta', nr:'1', data:'09.12.2026', cat:'Casă', firma, de:'LAN PARTY CLUB S.R.L.', suma:1936, pt:'contravaloarea facturii GZ-0002'},
+    {id:'D7', tip:'dispozitie', felul:'PLATĂ', nr:'1', data:'10.12.2026', cat:'Casă', firma, catre:'PROMO PRINT S.R.L.', suma:605, pt:'achitarea facturii PP-0458 (servicii publicitate)'},
+    {id:'D8', tip:'factura', titlu:'FACTURĂ', nr:'GZ-0003', data:'16.12.2026', cat:'Ieșiri', furn:firma, cump:T(t('GAMER')),
+      linii:[['Căști gaming','buc',10,160],['Mouse gaming','buc',10,80],['Tastatură mecanică','buc',5,240]], cota:21},
+    {id:'D9', tip:'extras', nr:'2', data:'18.12.2026', cat:'Bancă', firma, sold0:3391,
+      op:[['Încasare – factura GZ-0001 – ESPORTS ARENA S.R.L.',0,17424]]},
+    {id:'D10', tip:'extras', nr:'3', data:'21.12.2026', cat:'Bancă', firma, sold0:20815,
+      op:[['Ridicare numerar (CEC nr. 1) pentru casierie',1000,0]]},
+    {id:'D11', tip:'dispozitie', felul:'ÎNCASARE', nr:'1', data:'21.12.2026', cat:'Casă', firma, catre:'Administrator (numerar ridicat de la bancă)', suma:1000, pt:'depunerea în casierie a numerarului ridicat de la bancă'},
+    {id:'D12', tip:'extras', nr:'4', data:'31.12.2026', cat:'Bancă', firma, sold0:19815,
+      op:[['Comision administrare cont – decembrie 2026',25,0]]}
+  ];
+}
+const DOC_CORECT = F => Object.assign({}, DOCUMENTE(F)[1], {id:'D2b', nr:'PP-0458', gresit:null, corect:true});
+
+/* ---------- utilitare ---------- */
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => Number(n).toLocaleString('ro-RO',{minimumFractionDigits:0, maximumFractionDigits:2});
+const fmt2 = n => Number(n).toLocaleString('ro-RO',{minimumFractionDigits:2, maximumFractionDigits:2});
+function numar(v){ if(v==null) return NaN; let s=String(v).trim().replace(/\s/g,'').replace(/lei/i,''); if(!s) return NaN;
+  if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,'').replace(',','.'); else s=s.replace(/[.,](?=\d{3}(\D|$))/g,'');
+  return Number(s); }
+function hash(s){ let h=5381; s='gz#'+s+'#xi'; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0;} return h.toString(36); }
+function faraDiacritice(s){ return s.replace(/[șş]/g,'s').replace(/[ȘŞ]/g,'S').replace(/[țţ]/g,'t').replace(/[ȚŢ]/g,'T').normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function initiale(n){ const p=n.split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:'')).toUpperCase(); }
+function cif(base){ const k='753217532', s=String(base), kk=k.slice(-s.length); let t=0; for(let i=0;i<s.length;i++) t+= (+s[i])*(+kk[i]); t=t*10%11; return s+(t===10?0:t); }
+function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', ms); }
+function modal(html){ $('#modalBox').innerHTML=html; $('#modal').classList.add('on'); }
+function inchideModal(){ $('#modal').classList.remove('on'); }
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+
+/* ---------- starea ---------- */
+let ELEVI = [], S = null; // S = starea elevului curent
+function stareNoua(nume, idx){
+  const firma = 'GAME ZONE ' + faraDiacritice(nume.split(' ')[0]).toUpperCase() + ' S.R.L.';
+  return {elev:nume, idx, firma, cif:cif(4610000 + (idx+1)*137), regcom:'J35/'+(1500+idx)+'/2026',
+    ans:{}, ticks:{}, shots:{}, done:{}, tries:{m4capcana:0, m4sort:0, m5:0}, capcana:false, sortOk:null, formOk:null};
+}
+function salveazaLocal(){ if(S) store('gz_xia_'+S.elev, S); }
+
+/* ---------- API ---------- */
+async function api(payload){
+  if(!API_URL) throw new Error('FARA_API');
+  const r = await fetch(API_URL, {method:'POST', body: JSON.stringify(payload)});
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.eroare || 'Eroare la server');
+  return j;
+}
+
+/* ---------- login ---------- */
+async function incarcaElevi(){
+  const msg = $('#loginMsg');
+  if(!API_URL){
+    ELEVI = ['Elev Test Unu','Elev Test Doi','Elev Test Trei'];
+    msg.className='note warn';
+    msg.innerHTML='<b>Mod de probă:</b> adresa scriptului Google nu este completată (const API_URL). Se afișează 3 elevi de test, iar capturile NU se trimit profesorului.';
+  } else {
+    try{
+      const r = await fetch(API_URL + '?action=elevi'); const j = await r.json();
+      ELEVI = j.elevi || []; msg.className='note info'; msg.textContent='Clasa ' + (j.clasa||'') + ' – ' + ELEVI.length + ' elevi.';
+    }catch(e){ msg.className='note bad'; msg.innerHTML='Nu pot încărca lista elevilor. Verifică internetul și reîncarcă pagina (<kbd>F5</kbd>). Dacă tot nu merge, anunță profesorul.'; return; }
+  }
+  deseneazaElevi();
+  const ultim = store('gz_xia_ultim');
+  if(ultim && ELEVI.includes(ultim)) alegeElev(ultim, true);
+}
+function deseneazaElevi(){
+  const q = faraDiacritice(($('#cauta').value||'').toLowerCase());
+  $('#grilaElevi').innerHTML = ELEVI.map((n,i)=> faraDiacritice(n.toLowerCase()).includes(q) ?
+    `<button class="st-card" onclick="confirmaElev(${i})"><span class="avatar">${initiale(n)}</span><span>${n}</span></button>` : '').join('');
+}
+function filtreaza(){ deseneazaElevi(); }
+function confirmaElev(i){
+  const n = ELEVI[i];
+  modal(`<h3>Ești <b>${n}</b>?</h3><p>Firma ta va fi <b>GAME ZONE ${faraDiacritice(n.split(' ')[0]).toUpperCase()} S.R.L.</b></p>
+   <p class="small">Alege-ți doar numele tău. Lucrarea se trimite profesorului pe numele ales.</p>
+   <div class="row"><button class="btn" onclick="inchideModal();alegeElev('${n.replace(/'/g,"\\'")}')">Da, sunt eu</button><button class="btn sec" onclick="inchideModal()">Nu</button></div>`);
+}
+function alegeElev(n, auto){
+  const idx = ELEVI.indexOf(n);
+  S = store('gz_xia_'+n) || stareNoua(n, idx);
+  store('gz_xia_ultim', n);
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#who').classList.remove('hidden');
+  $('#whoName').textContent = n; $('#whoFirm').textContent = S.firma; $('#whoAv').textContent = initiale(n);
+  construiesteDinamic(); restaureaza(); actualizeazaNivel();
+  arata(store('gz_xia_pag_'+n) || 'start', true);
+  if(!auto) toast('Salut, ' + n.split(' ').slice(1).join(' ') + '! 🎮');
+}
+function schimbaElev(){
+  modal(`<h3>Schimbi elevul?</h3><p>Răspunsurile tale rămân salvate pe acest calculator.</p><div class="row"><button class="btn" onclick="inchideModal();store('gz_xia_ultim','');location.reload()">Da, schimb</button><button class="btn sec" onclick="inchideModal()">Rămân</button></div>`);
+}
+
+/* ---------- navigare ---------- */
+function deseneazaNav(){
+  let h='', ziC=-1;
+  MISIUNI.forEach(m=>{
+    if(m.zi!==ziC){ ziC=m.zi; if(m.zi>=1 && m.zi<=3) h+=`<span class="day">Ziua ${m.zi}</span>`; }
+    h+=`<button data-nav="${m.id}" class="${S.done[m.id]?'done':''}" onclick="arata('${m.id}')">${m.nav}</button>`;
+  });
+  $('#nav').innerHTML=h;
+}
+function arata(id, noScroll){
+  $$('.mission').forEach(x=>x.classList.toggle('hidden', x.dataset.m!==id));
+  $$('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.nav===id));
+  if(S) store('gz_xia_pag_'+S.elev, id);
+  if(id==='final') deseneazaRezumat();
+  if(!noScroll) window.scrollTo({top:0, behavior:'smooth'});
+}
+function actualizeazaNivel(){
+  const n = ['m1','m2','m3','m4','m5','m6','m7','m8','m9'].filter(m=>S.done[m]).length;
+  let lvl = NIVELE[0][1]; NIVELE.forEach(([k,t])=>{ if(n>=k) lvl=t; });
+  $('#lvl').textContent = 'Nivel: ' + lvl + ' · ' + n + '/9';
+  $('#barFill').style.width = (n/9*100)+'%';
+  deseneazaNav();
+}
+
+/* ---------- conținut dinamic ---------- */
+function construiesteDinamic(){
+  // datele firmei
+  const rows = [['Denumire', S.firma],['Cod fiscal (CUI)', S.cif],['Nr. Reg. Com.', S.regcom],['Cod CAEN','4741 – Comerț cu amănuntul al calculatoarelor, unităților periferice și software-ului (Rev. 3: 4740)'],
+    ['Capital social','20.000 lei'],['Sediu','Str. Pixelilor nr. 7, Timișoara, jud. Timiș'],['TVA','plătitor de TVA, lunar, fără TVA la încasare'],
+    ['Banca / IBAN','Banca Transilvania / RO65BTRLRONCRT0123456789'],['Administrator', S.elev],['Începe lucrul în SAGA','decembrie 2026']];
+  $('#dateFirma').innerHTML = rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('');
+  $$('[data-fill]').forEach(e=>e.textContent = S[e.dataset.fill]);
+  // terți
+  $('#tabTerti').innerHTML = '<tr><th>Tip</th><th>Denumire</th><th>Cod fiscal</th><th>Nr. Reg. Com.</th><th>Localitate / Județ</th><th>Adresă</th></tr>' +
+    TERTI.map(t=>`<tr><td>${t.tip}</td><td><b>${t.den}</b></td><td>${t.cif}</td><td>${t.reg}</td><td>${t.loc} / ${t.jud}</td><td>${t.adr}</td></tr>`).join('');
+  // dosarele
+  const docs = DOCUMENTE(S);
+  const amestec = [7,2,10,0,5,11,3,8,1,6,9,4].map(i=>docs[i]);
+  $('#dosarM4').innerHTML = amestec.map(d=>randDoc(d, true)).join('');
+  $('#dosarM7').innerHTML = docs.map(d=> d.id==='D2' ? randDoc(DOC_CORECT(S)) : randDoc(d)).join('');
+  $('#docCorect').innerHTML = randDoc(DOC_CORECT(S));
+  // capcana
+  $('#capcanaDoc').innerHTML = '<option value="">— alege —</option>' + docs.map(d=>`<option value="${d.id}">${eticheta(d)}</option>`).join('');
+  // sortare
+  $('#tabSortare').innerHTML = '<tr><th>Document</th><th>Data</th><th>Categoria (unde îl înregistrez)</th><th>Nr. de ordine</th><th></th></tr>' +
+    amestec.map(d=>`<tr data-doc="${d.id}"><td>${eticheta(d)}</td><td>${d.data}</td>
+      <td><select data-q="m4_cat_${d.id}" data-label="Categoria – ${eticheta(d)}" data-m="m4"><option value="">— alege —</option>
+        <option>Intrări</option><option>Ieșiri</option><option>Casă</option><option>Bancă</option></select></td>
+      <td><input type="number" min="1" max="12" style="width:80px" data-q="m4_ord_${d.id}" data-label="Nr. ordine – ${eticheta(d)}" data-m="m4"></td><td class="fbcell"></td></tr>`).join('');
+  // vânătoare
+  $('#tabVanatoare').innerHTML = '<tr><th>#</th><th>Ce caut</th><th>Meniul principal</th><th>Numele exact al comenzii (din SAGA)</th></tr>' +
+    VANATOARE.map((v,i)=>`<tr><td>${i+1}</td><td>${v[0]}</td>
+      <td><select data-q="m2_men_${i}" data-label="Meniu – ${v[0]}" data-m="m2" data-ok="${v[1]}" data-req="1"><option value="">— alege —</option>${MENIURI.map(m=>`<option>${m}</option>`).join('')}</select> <span class="fb"></span></td>
+      <td><input type="text" class="w" data-q="m2_cmd_${i}" data-label="Comanda – ${v[0]}" data-m="m2" data-req="1"></td></tr>`).join('');
+  // formule
+  const opt = '<option value="">—</option>' + CONTURI.map(c=>`<option>${c}</option>`).join('');
+  $('#tabFormule').innerHTML = '<tr><th>#</th><th>Operația (documentul)</th><th class="n">Suma (lei)</th><th>Debit</th><th>Credit</th><th></th></tr>' +
+    FORMULE.map((f,i)=>`<tr data-f="${i}"><td>${i+1}</td><td>${f[0]}</td><td class="n">${fmt(f[1])}</td>
+      <td><select data-q="m5_d_${i}" data-label="Formula ${i+1} – debit" data-m="m5">${opt}</select></td>
+      <td><select data-q="m5_c_${i}" data-label="Formula ${i+1} – credit" data-m="m5">${opt}</select></td><td class="fbcell"></td></tr>`).join('');
+  // pașii cu bifă
+  $$('ol.steps.chk>li').forEach((li,i)=>{
+    const key = li.closest('.mission').dataset.m + '_p' + i;
+    if(!li.querySelector('input.tick')){
+      li.classList.add('chk');
+      const cb = document.createElement('input'); cb.type='checkbox'; cb.className='tick'; cb.title='Am făcut pasul';
+      cb.dataset.k = key; li.appendChild(cb);
+      cb.addEventListener('change', ()=>{ S.ticks[key]=cb.checked; li.classList.toggle('ticked', cb.checked); salveazaLocal(); });
+    }
+  });
+  // capturile
+  $$('.shot').forEach(initShot);
+  // ascultători pentru întrebări
+  $$('[data-q]').forEach(el=>{
+    if(el.classList.contains('mcq')){
+      el.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change', ()=>{ S.ans[el.dataset.q]=r.value; verificaMcq(el); salveazaLocal(); }));
+    } else {
+      el.addEventListener('input', ()=>{ S.ans[el.dataset.q]=el.value; salveazaLocal(); });
+      el.addEventListener('change', ()=>{ S.ans[el.dataset.q]=el.value; verificaCamp(el); salveazaLocal(); });
+    }
+  });
+}
+function eticheta(d){
+  const n = {factura:'Factura', extras:'Extras de cont', chitanta:'Chitanța', dispozitie:'Dispoziția de '+(d.felul||'').toLowerCase()}[d.tip];
+  return n + ' ' + d.nr + (d.tip==='factura' ? ' – ' + (d.cat==='Intrări' ? d.furn.den : d.cump.den) : '');
+}
+function randDoc(d, cuNr){
+  const no = cuNr ? '' : `<span class="dno">${d.id==='D2b'?'2 (corectă)':d.id.slice(1)}</span>`;
+  if(d.tip==='factura'){
+    const cota = d.gresit || d.cota;
+    let tb=0, tv=0;
+    const rows = d.linii.map((l,i)=>{ const v=l[2]*l[3], t=Math.round(v*cota)/100; tb+=v; tv+=t;
+      return `<tr><td>${l[0]}</td><td>${l[1]}</td><td class="n">${l[2]}</td><td class="n">${fmt2(l[3])}</td><td class="n">${fmt2(v)}</td><td class="n">${fmt2(t)}</td></tr>`; }).join('');
+    return `<div class="doc">${no}<h5>${d.titlu}</h5><div style="text-align:center;font-size:.8rem">Seria/Nr. <b>${d.nr}</b> · Data: <b>${d.data}</b> · Cota TVA: <b>${cota}%</b></div>
+      <div class="parts"><div><b>Furnizor:</b><br>${d.furn.den}<br>CUI ${d.furn.cif} · ${d.furn.reg}<br>${d.furn.adr}</div><div><b>Cumpărător:</b><br>${d.cump.den}<br>CUI ${d.cump.cif} · ${d.cump.reg}<br>${d.cump.adr}</div></div>
+      <table><tr><th>Denumire</th><th>UM</th><th>Cant.</th><th>Preț unitar</th><th>Valoare</th><th>TVA</th></tr>${rows}</table>
+      <div class="tot">Total fără TVA: ${fmt2(tb)} lei · TVA: ${fmt2(tv)} lei<br>TOTAL DE PLATĂ: ${fmt2(tb+tv)} lei</div>${d.corect?'<span class="stamp">CORECTĂ</span>':''}</div>`;
+  }
+  if(d.tip==='extras'){
+    let s=d.sold0; const rows=d.op.map(o=>{ s=s-o[1]+o[2]; return `<tr><td>${d.data}</td><td>${o[0]}</td><td class="n">${o[1]?fmt2(o[1]):''}</td><td class="n">${o[2]?fmt2(o[2]):''}</td></tr>`; }).join('');
+    return `<div class="doc">${no}<h5>EXTRAS DE CONT nr. ${d.nr}</h5><div style="text-align:center;font-size:.8rem">${d.firma.banca} · Data: <b>${d.data}</b></div>
+      <div style="font-size:.8rem;margin:6px 0">Titular: <b>${d.firma.den}</b><br>IBAN: ${d.firma.iban}</div>
+      <div style="font-size:.8rem">Sold anterior: <b>${fmt2(d.sold0)} lei</b></div>
+      <table><tr><th>Data</th><th>Explicație</th><th>Debit (ieșiri)</th><th>Credit (intrări)</th></tr>${rows}</table>
+      <div class="tot">Sold final: ${fmt2(s)} lei</div></div>`;
+  }
+  if(d.tip==='chitanta'){
+    return `<div class="doc">${no}<h5>CHITANȚĂ nr. ${d.nr}</h5><div style="text-align:center;font-size:.8rem">Data: <b>${d.data}</b></div>
+      <p style="margin:8px 0"><b>${d.firma.den}</b>, CUI ${d.firma.cif}</p>
+      <p>Am primit de la <b>${d.de}</b> suma de <b>${fmt2(d.suma)} lei</b>, reprezentând ${d.pt}.</p><div class="tot">Casier: ____________</div></div>`;
+  }
+  if(d.tip==='dispozitie'){
+    return `<div class="doc">${no}<h5>DISPOZIȚIE DE ${d.felul} CĂTRE CASIERIE nr. ${d.nr}</h5><div style="text-align:center;font-size:.8rem">Data: <b>${d.data}</b></div>
+      <p style="margin:8px 0"><b>${d.firma.den}</b></p>
+      <p>${d.felul==='PLATĂ'?'Plătiți către':'Încasați de la'} <b>${d.catre}</b> suma de <b>${fmt2(d.suma)} lei</b>, pentru ${d.pt}.</p><div class="tot">Conducătorul unității: ____________</div></div>`;
+  }
+}
+
+/* ---------- verificări ---------- */
+function setFb(el, ok){
+  const fb = el.parentElement.querySelector('.fb');
+  el.classList.toggle('okf', ok===true); el.classList.toggle('badf', ok===false);
+  if(fb){ fb.className='fb '+(ok?'y':'n'); fb.textContent = ok===null?'':(ok?'✔ corect':'✘ mai verifică'); if(ok===null) fb.className='fb'; }
+}
+function verificaCamp(el){
+  const v = el.value;
+  if(el.dataset.ok){ if(!v){ setFb(el,null); return null;} const ok = v===el.dataset.ok; setFb(el,ok); return ok; }
+  if(el.dataset.num){ if(v===''){ setFb(el,null); return null;} const ok = Math.abs(numar(v)-Number(el.dataset.num))<0.5; setFb(el,ok); return ok; }
+  if(el.dataset.hh){ if(v===''){ setFb(el,null); return null;} const n=numar(v); const ok = !isNaN(n) && hash(String(n))===el.dataset.hh; setFb(el,ok); return ok; }
+  return null;
+}
+function verificaMcq(el){
+  if(el.dataset.nofb) return null;
+  const v = S.ans[el.dataset.q]; let fb = el.querySelector('.mfb');
+  if(!fb){ fb=document.createElement('div'); fb.className='mfb fb'; el.appendChild(fb); }
+  if(!v){ fb.textContent=''; return null; }
+  const ok = v===el.dataset.ok; fb.className='mfb fb '+(ok?'y':'n'); fb.textContent = ok?'✔ corect':'✘ nu e corect – recitește pagina și mai încearcă';
+  return ok;
+}
+function verificaCapcana(){
+  S.tries.m4capcana++;
+  const ok = S.ans.m4_capcana_doc==='D2' && S.ans.m4_capcana_motiv==='b';
+  $('#capcanaFb').className='fb '+(ok?'y':'n');
+  $('#capcanaFb').textContent = ok ? '✔ Ai găsit capcana!' : '✘ Nu încă. Recalculează TVA-ul pe fiecare factură (valoare × 21 / 100).';
+  if(ok){ S.capcana=true; $('#capcanaOk').classList.remove('hidden'); }
+  salveazaLocal();
+}
+function verificaSortare(){
+  S.tries.m4sort++;
+  const docs = DOCUMENTE(S); let catOk=0; const ord=[];
+  docs.forEach(d=>{
+    const tr = document.querySelector(`#tabSortare tr[data-doc="${d.id}"]`);
+    const c = S.ans['m4_cat_'+d.id]===d.cat; if(c) catOk++;
+    const o = parseInt(S.ans['m4_ord_'+d.id]); ord.push({d, o});
+    tr.querySelector('.fbcell').innerHTML = c ? '<span class="fb y">✔</span>' : '<span class="fb n">✘ categorie</span>';
+  });
+  const nums = ord.map(x=>x.o).sort((a,b)=>a-b);
+  const perm = nums.every((n,i)=>n===i+1);
+  const dt = s => s.split('.').reverse().join('');
+  const sorted = ord.slice().sort((a,b)=>a.o-b.o);
+  let cron = perm; for(let i=1;i<sorted.length && cron;i++) if(dt(sorted[i].d.data) < dt(sorted[i-1].d.data)) cron=false;
+  S.sortOk = {cat:catOk, cron};
+  $('#sortFb').className = 'fb ' + (catOk===12 && cron ? 'y':'n');
+  $('#sortFb').textContent = `Categorii corecte: ${catOk}/12 · Ordinea: ${cron ? '✔ corectă' : (perm ? '✘ nu e în ordinea datelor' : '✘ folosește fiecare număr de la 1 la 12 o singură dată')}`;
+  salveazaLocal();
+}
+function verificaFormule(){
+  S.tries.m5++; let ok=0;
+  FORMULE.forEach((f,i)=>{
+    const d=S.ans['m5_d_'+i], c=S.ans['m5_c_'+i], tr=document.querySelector(`#tabFormule tr[data-f="${i}"]`);
+    const good = d===f[2] && c===f[3]; if(good) ok++;
+    tr.querySelector('.fbcell').innerHTML = (!d&&!c) ? '' : (good ? '<span class="fb y">✔</span>' : '<span class="fb n">✘</span>');
+  });
+  S.formOk = ok;
+  $('#formFb').className = 'fb '+(ok===FORMULE.length?'y':'n');
+  $('#formFb').textContent = `Corecte: ${ok}/${FORMULE.length}` + (ok===FORMULE.length?' 🎉':' – corectează rândurile cu ✘');
+  salveazaLocal();
+}
+
+/* ---------- capturi ---------- */
+let shotActiv = null;
+function initShot(z){
+  if(z._init) return; z._init=true;
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.multiple=true;
+  const row = document.createElement('div'); row.className='row'; row.style.marginTop='8px';
+  const b = document.createElement('button'); b.className='btn sec'; b.type='button'; b.textContent='Alege fișier'; b.style.padding='6px 12px';
+  b.onclick = e=>{ e.stopPropagation(); activeaza(z); inp.click(); };
+  inp.onchange = ()=>{ Array.from(inp.files).forEach(f=>adaugaImagine(z,f)); inp.value=''; };
+  row.appendChild(b); z.appendChild(row);
+  const th = document.createElement('div'); th.className='thumbs'; z.appendChild(th);
+  const st = document.createElement('div'); st.className='st'; z.appendChild(st);
+  z.addEventListener('click', ()=>activeaza(z));
+  deseneazaShots(z);
+}
+function activeaza(z){ $$('.shot').forEach(x=>x.classList.remove('active')); z.classList.add('active'); shotActiv=z; }
+document.addEventListener('paste', e=>{
+  if(!S) return;
+  if(!shotActiv){ toast('Dă întâi un click pe chenarul punctat în care vrei să pui captura.'); return; }
+  const items = Array.from(e.clipboardData && e.clipboardData.items || []).filter(i=>i.type.startsWith('image/'));
+  if(!items.length){ toast('În memorie nu e nicio imagine. Fă întâi captura (Win+Shift+S).'); return; }
+  e.preventDefault(); items.forEach(i=>adaugaImagine(shotActiv, i.getAsFile()));
+});
+function comprima(file){
+  return new Promise((res,rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = ()=>{ const max=1600; let w=img.width,h=img.height; if(w>max){ h=Math.round(h*max/w); w=max; }
+      const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+      const data=c.toDataURL('image/jpeg',0.85);
+      const tw=240, thh=Math.round(h*tw/w); const t=document.createElement('canvas'); t.width=tw; t.height=thh; t.getContext('2d').drawImage(c,0,0,tw,thh);
+      URL.revokeObjectURL(url); res({data:data.split(',')[1], thumb:t.toDataURL('image/jpeg',0.6)}); };
+    img.onerror = ()=>rej(new Error('Fișierul nu este o imagine.')); img.src=url;
+  });
+}
+async function adaugaImagine(z, file){
+  const key=z.dataset.key, st=z.querySelector('.st');
+  st.className='st'; st.style.color='#1d4ed8'; st.textContent='⏳ Se încarcă…';
+  try{
+    const {data, thumb} = await comprima(file);
+    let rez = {id:'local-'+Date.now(), url:''};
+    if(API_URL){ rez = await api({action:'upload', elev:S.elev, cheie:key, eticheta:z.dataset.label, misiune:z.dataset.m, mime:'image/jpeg', data}); }
+    (S.shots[key] = S.shots[key] || []).push({id:rez.id, url:rez.url, thumb, eticheta:z.dataset.label, misiune:z.dataset.m, cheie:key});
+    salveazaLocal(); deseneazaShots(z);
+    toast(API_URL ? '✔ Captură încărcată' : '✔ Captură adăugată (mod de probă – nu se trimite)');
+  }catch(e){
+    st.style.color='#b91c1c';
+    st.textContent = e.message==='FARA_API' ? 'Mod de probă.' : '✘ Nu s-a putut încărca (' + e.message + '). Verifică internetul și încearcă din nou.';
+  }
+}
+function deseneazaShots(z){
+  const key=z.dataset.key, arr=(S && S.shots[key])||[];
+  z.querySelector('.thumbs').innerHTML = arr.map((s,i)=>`<div class="th"><img src="${s.thumb}" alt=""><button class="x" title="Șterge" onclick="event.stopPropagation();stergeShot('${key}',${i})">×</button>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">vezi</a>`:''}</div>`).join('');
+  const st=z.querySelector('.st'); st.style.color = arr.length?'#047857':'#64748b';
+  st.textContent = arr.length ? `✔ încărcată (${arr.length})` : 'Nicio captură încă.';
+}
+async function stergeShot(key,i){
+  const s=S.shots[key][i];
+  if(API_URL && !String(s.id).startsWith('local')){ try{ await api({action:'sterge', elev:S.elev, id:s.id}); }catch(e){} }
+  S.shots[key].splice(i,1); salveazaLocal();
+  deseneazaShots(document.querySelector(`.shot[data-key="${key}"]`));
+}
+
+/* ---------- restaurare ---------- */
+function restaureaza(){
+  $$('[data-q]').forEach(el=>{
+    const v=S.ans[el.dataset.q]; if(v==null) return;
+    if(el.classList.contains('mcq')){ const r=el.querySelector(`input[value="${v}"]`); if(r){ r.checked=true; verificaMcq(el);} }
+    else { el.value=v; verificaCamp(el); }
+  });
+  $$('input.tick').forEach(cb=>{ if(S.ticks[cb.dataset.k]){ cb.checked=true; cb.parentElement.classList.add('ticked'); } });
+  if(S.capcana){ $('#capcanaOk').classList.remove('hidden'); $('#capcanaFb').className='fb y'; $('#capcanaFb').textContent='✔ Ai găsit capcana!'; }
+  if(S.sortOk) verificaSortare(), S.tries.m4sort--;
+  if(S.formOk!=null) verificaFormule(), S.tries.m5--;
+  $$('.shot').forEach(deseneazaShots);
+}
+
+/* ---------- terminarea misiunilor ---------- */
+function lipsuri(m){
+  const L=[];
+  $$(`[data-m="${m}"][data-req]`).forEach(el=>{
+    if(el.classList.contains('shot')) return;
+    const v=S.ans[el.dataset.q]; if(v==null || String(v).trim()==='') L.push(el.dataset.label);
+  });
+  $$(`.mcq[data-m="${m}"]`).forEach(el=>{ if(!S.ans[el.dataset.q]) L.push(el.dataset.label); });
+  $$(`.shot[data-m="${m}"]`).forEach(z=>{ const need=+z.dataset.min||0; if(((S.shots[z.dataset.key]||[]).length)<need) L.push('📸 ' + z.dataset.label); });
+  if(m==='m4'){ if(!S.capcana) L.push('Găsește documentul greșit (Pasul B)');
+    DOCUMENTE(S).forEach(d=>{ if(!S.ans['m4_cat_'+d.id] || !S.ans['m4_ord_'+d.id]) L.push('Sortare – ' + eticheta(d)); });
+    if(!S.sortOk) L.push('Apasă „Verifică sortarea”'); }
+  if(m==='m5'){ if(S.formOk!==FORMULE.length) L.push('Toate cele '+FORMULE.length+' formule contabile corecte (Pasul B)'); }
+  return L;
+}
+async function terminaMisiunea(m){
+  const L = lipsuri(m);
+  if(L.length){ modal(`<h3>Mai ai de completat:</h3><ul>${L.slice(0,14).map(x=>`<li>${x}</li>`).join('')}${L.length>14?`<li>… și încă ${L.length-14}</li>`:''}</ul><button class="btn" onclick="inchideModal()">Bine, completez</button>`); return; }
+  S.done[m]=true; salveazaLocal(); actualizeazaNivel();
+  const idx = MISIUNI.findIndex(x=>x.id===m), next = MISIUNI[idx+1];
+  let msg = '';
+  try{ if(API_URL){ const r = await api(Object.assign({action:'save'}, pachet())); msg = '☁️ Progres trimis profesorului la ora ' + r.ora + '.'; } else msg='(mod de probă – progresul nu se trimite)'; }
+  catch(e){ msg = '⚠️ Progresul nu s-a putut trimite acum (' + e.message + '). Nu-i grav: se trimite la următoarea misiune.'; }
+  modal(`<div class="big-ok">🎉 Misiunea ${m.slice(1)} terminată!</div><p>${msg}</p><p>Nivelul tău: <b>${$('#lvl').textContent.replace('Nivel: ','')}</b></p>
+    <div class="row"><button class="btn" onclick="inchideModal();arata('${next.id}')">Mergi la ${next.nav} →</button></div>`);
+}
+
+/* ---------- pachetul trimis ---------- */
+function pachet(){
+  const raspunsuri=[];
+  const titluri={}; $$('.mission[data-title]').forEach(x=>titluri[x.dataset.m]=x.dataset.title);
+  $$('[data-q]').forEach(el=>{
+    if(el.classList.contains('shot')) return;
+    const q=el.dataset.q, v=S.ans[q]; let corect=null;
+    if(el.classList.contains('mcq')){ if(v && !el.dataset.nofb) corect = v===el.dataset.ok; }
+    else if(v!=null && v!=='' && (el.dataset.ok||el.dataset.num||el.dataset.hh)) corect = verificaCamp(el);
+    let val = v==null?'':v;
+    if(el.classList.contains('mcq') && v){ const lab=el.querySelector(`input[value="${v}"]`); if(lab) val = lab.parentElement.textContent.trim(); }
+    raspunsuri.push({misiune:el.dataset.m, eticheta:el.dataset.label||q, valoare:val, corect});
+  });
+  const capturi=[]; Object.values(S.shots).forEach(a=>a.forEach(s=>{ if(!String(s.id).startsWith('local')) capturi.push({id:s.id,url:s.url,eticheta:s.eticheta,misiune:s.misiune,cheie:s.cheie}); }));
+  const mcqOk = m => $$(`.mcq[data-m="${m}"]`).filter(el=>!el.dataset.nofb).map(el=>S.ans[el.dataset.q]===el.dataset.ok);
+  const m1 = mcqOk('m1'); const m2men = VANATOARE.filter((v,i)=>S.ans['m2_men_'+i]===v[1]).length;
+  const m8 = ['brut','cas','cass','imp','net','cam'].filter(k=>{ const el=document.querySelector(`[data-q="m8_${k}"]`); return el && verificaCamp(el)===true; }).length;
+  const m9 = $$('[data-m="m9"][data-hh]').filter(el=>verificaCamp(el)===true).length;
+  const scoruri = {
+    m1: `${m1.filter(Boolean).length}/${m1.length} grile corecte`,
+    m2: `${m2men}/${VANATOARE.length} meniuri corecte`,
+    m4capcana: S.capcana ? `DA (din ${S.tries.m4capcana} încercări)` : 'NU',
+    m4sortare: S.sortOk ? `${S.sortOk.cat}/12 categorii · ordine ${S.sortOk.cron?'corectă':'greșită'} · ${S.tries.m4sort} verificări` : '—',
+    m5: S.formOk!=null ? `${S.formOk}/${FORMULE.length} formule · ${S.tries.m5} verificări` : '—',
+    m8: `${m8}/6 sume ca în barem`,
+    m9: `${m9}/10 coduri și cifre corecte`
+  };
+  return {elev:S.elev, firma:S.firma, cif:S.cif, misiuniTerminate:Object.keys(S.done).filter(k=>S.done[k]), scoruri, raspunsuri, capturi, titluriMisiuni:titluri};
+}
+function deseneazaRezumat(){
+  const ms=['m1','m2','m3','m4','m5','m6','m7','m8','m9'];
+  const nShots = Object.values(S.shots).reduce((a,b)=>a+b.length,0);
+  $('#rezumat').innerHTML = '<table><tr><th>Misiunea</th><th>Stare</th></tr>' + ms.map(m=>{
+    const t = document.querySelector(`.mission[data-m="${m}"]`).dataset.title;
+    return `<tr><td>${t}</td><td>${S.done[m]?'<span class="fb y">✔ terminată</span>':'<span class="fb n">✘ neterminată</span> <a href="#" onclick="arata(\''+m+'\');return false">mergi acolo</a>'}</td></tr>`; }).join('') +
+    `<tr><td>Capturi încărcate</td><td><b>${nShots}</b></td></tr></table>` +
+    (S.trimis ? `<div class="note ok">Ai trimis lucrarea la ${S.trimis}. Poți s-o retrimiți dacă ai corectat ceva.</div>` : '');
+}
+async function trimite(){
+  const ms=['m1','m2','m3','m4','m5','m6','m7','m8','m9'].filter(m=>!S.done[m]);
+  if(ms.length && !confirm('Mai ai ' + ms.length + ' misiuni neterminate. Trimiți totuși?')) return;
+  if(!API_URL){ modal('<h3>Mod de probă</h3><p>Adresa scriptului Google nu este completată, deci lucrarea nu se poate trimite. Anunță profesorul.</p><button class="btn" onclick="inchideModal()">Închide</button>'); return; }
+  const b=$('#btnTrimite'); b.disabled=true; b.textContent='⏳ Se trimite… (poate dura 1–2 minute)';
+  try{
+    const r = await api(Object.assign({action:'submit'}, pachet()));
+    S.trimis = new Date().toLocaleString('ro-RO'); salveazaLocal(); deseneazaRezumat();
+    $('#trimisMsg').innerHTML = `<div class="note ok"><b>✔ Lucrarea a fost trimisă profesorului!</b> Felicitări, ${S.elev.split(' ').slice(1).join(' ')}! 🏆</div>`;
+  }catch(e){
+    $('#trimisMsg').innerHTML = `<div class="note bad">✘ Nu s-a putut trimite: ${e.message}. Așteaptă câteva secunde și apasă din nou.</div>`;
+  }finally{ b.disabled=false; b.textContent='📤 Trimite lucrarea profesorului'; }
+}
+
+document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==='modal') inchideModal(); });
+incarcaElevi();
+</script>
+</body>
+</html>
